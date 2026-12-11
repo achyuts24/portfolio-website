@@ -51,11 +51,11 @@
     "title": "AI Job Search Agent (LangChain + Adzuna)",
     "slug": "langchain-job-search-agent",
     "category": "agent",
-    "summary": "A Python chat agent built with LangChain that searches real job listings on Adzuna, asks follow-up questions when it needs more information, and replies with a short list of matching jobs.",
-    "description": "A college student tells the agent their major, interests and location in plain English. The agent decides what to search for, calls the Adzuna jobs API, and answers with a friendly sentence plus a list of real openings with links.\n\n- Chat loop in the terminal. Type \"new\" to start a fresh conversation, like n8n's new-session button\n- An OpenAI model (gpt-4o-mini) decides when and how to call the job search tool\n- If the student leaves out their major, interests or location, the agent asks for them instead of guessing\n- If the first search finds nothing, it broadens the search with related keywords (at most 2 searches)\n- Memory lets the student ask follow-up questions about earlier results without a new search\n- Every reply follows a fixed format (a reply sentence plus a list of jobs), checked with Pydantic\n- Optional Google Sheets logging that updates a row by Job ID instead of adding a duplicate\n\nThe screenshots below are from real runs against the live Adzuna API, covering the lab's test cases: a complete request, a vague request, and a search that had to be broadened.",
+    "summary": "A Python chat agent built with LangChain that searches real job listings on Adzuna, asks follow-up questions when it needs more information, and logs every job to a Google Sheet without duplicate rows.",
+    "description": "A college student tells the agent their major, interests and location in plain English. The agent decides what to search for, calls the Adzuna jobs API, and answers with a friendly sentence plus a list of real openings with links.\n\n- Chat loop in the terminal. Type \"new\" to start a fresh conversation, like n8n's new-session button\n- An OpenAI model (gpt-4o-mini) decides when and how to call the job search tool\n- If the student leaves out their major, interests or location, the agent asks for them instead of guessing\n- If the first search finds nothing, it broadens the search with related keywords (at most 2 searches)\n- Memory lets the student ask follow-up questions about earlier results without a new search\n- Every reply follows a fixed format (a reply sentence plus a list of jobs), checked with Pydantic\n- Every job it finds is logged to a Google Sheet. If a Job ID is already there, that row is updated instead of a duplicate being added\n\nThe screenshots below are from real runs against the live Adzuna API and a real Google Sheet, covering all four of the lab's tests: a complete request, a vague request, a search that had to be broadened, and repeating a request without creating duplicate rows.",
     "problem": "Earlier in the semester I built a job search agent in n8n, a no-code tool. For this project I rebuilt the same agent in Python with LangChain, to see how each drag-and-drop node maps to real code.",
-    "what_i_learned": "- How each n8n node becomes code: the AI Agent node is create_agent(), the HTTP Request node is a Python function marked @tool, Simple Memory is a checkpointer, and the Structured Output Parser is a Pydantic model\n- The tool's docstring is what the model reads to decide how to use it, so clear wording matters as much as the code\n- Testing with real data catches problems that fake data misses: Adzuna returns the company as {\"display_name\": \"...\"} instead of plain text, and the model copied that object as-is until I added a small Pydantic validator\n- API keys belong in a .env file, never in the code",
-    "technologies": "Python, LangChain, OpenAI (gpt-4o-mini), Adzuna API, Pydantic, AI Agents, Tool Calling, Structured Output",
+    "what_i_learned": "- How each n8n node becomes code: the AI Agent node is create_agent(), the HTTP Request node is a Python function marked @tool, Simple Memory is a checkpointer, and the Structured Output Parser is a Pydantic model\n- The tool's docstring is what the model reads to decide how to use it, so clear wording matters as much as the code\n- Testing with real data catches problems that fake data misses: Adzuna returns the company as {\"display_name\": \"...\"} instead of plain text, and the model copied that object as-is until I added a small Pydantic validator\n- Memory and duplicate prevention are different jobs: the checkpointer only remembers the conversation, so avoiding duplicate rows needed its own check on Job ID before writing to the Sheet\n- API keys and Google sign-in files belong in a .env file and other private files, never in the code",
+    "technologies": "Python, LangChain, OpenAI (gpt-4o-mini), Adzuna API, Google Sheets API, Pydantic, AI Agents, Tool Calling, Structured Output",
     "thumbnail": "projects/thumbnails/langchain_job_agent.jpg",
     "workflow_json": "",
     "live_url": "",
@@ -65,7 +65,7 @@
     "is_featured": true,
     "is_published": true,
     "created": "2026-12-10T18:21:35.560Z",
-    "updated": "2026-12-11T00:37:52.085Z"
+    "updated": "2026-12-11T01:26:56.409Z"
   }
 },
 {
@@ -307,6 +307,32 @@
     "file": "projects/media/langchain_test_3.png",
     "url": "",
     "order": 3
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 14,
+  "fields": {
+    "project": 2,
+    "kind": "image",
+    "title": "No duplicate rows",
+    "caption": "E4: the same request run twice. The second run adds 0 new rows and only updates the 7 jobs already in the Sheet.",
+    "file": "projects/media/langchain_test_4.png",
+    "url": "",
+    "order": 4
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 15,
+  "fields": {
+    "project": 2,
+    "kind": "image",
+    "title": "The Google Sheet",
+    "caption": "The job log in Google Sheets after all runs: 11 jobs, 11 unique Job IDs, no duplicates. Rendered from the Sheet's real rows, read through the Google Sheets API.",
+    "file": "projects/media/langchain_test_5.png",
+    "url": "",
+    "order": 5
   }
 }
 ]
