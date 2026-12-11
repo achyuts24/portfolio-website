@@ -1,0 +1,30 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Résumé · {{ profile.name }}{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <div class="container">
+    <p class="eyebrow">Résumé</p>
+    <h1>Résumé</h1>
+    {% if profile.resume %}
+      <div class="link-row">
+        <a class="btn" href="{{ profile.resume.url }}" download>Download PDF</a>
+        <a class="btn btn-ghost" href="{{ profile.resume.url }}" target="_blank" rel="noopener">Open in a new tab ↗</a>
+        {% if profile.linkedin_url %}<a class="btn btn-ghost" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+      </div>
+    {% else %}
+      <p class="lead">My résumé is coming soon.</p>
+    {% endif %}
+  </div>
+</header>
+
+{% if profile.resume %}
+<section class="section section-tight">
+  <div class="container">
+    <iframe class="resume-frame" src="{{ profile.resume.url }}#view=FitH" title="Résumé of {{ profile.name }}"></iframe>
+    <p class="resume-mobile-note muted">On a phone, use <strong>Open in a new tab</strong> above to read the résumé.</p>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -15,7 +15,7 @@
         {% if chatbase_bot_id %}
           <button type="button" class="btn btn-ghost" data-open-chat>Ask {{ profile.assistant_name }} about me</button>
         {% else %}
-          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          <a class="btn btn-ghost" href="{% url 'portfolio:contact' %}">Get in touch</a>
         {% endif %}
       </div>
       {% if chatbase_bot_id %}
@@ -36,36 +36,19 @@
   <div class="container about-grid">
     <div>
       <h2 class="section-title">About me</h2>
-      <div class="prose">{{ profile.bio|prose }}</div>
-      <ul class="facts">
-        {% if profile.location %}<li><strong>Based in</strong> {{ profile.location }}</li>{% endif %}
-        {% if profile.email %}<li><strong>Email</strong> <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
-      </ul>
+      <div class="prose">{{ profile.bio_intro|prose }}</div>
       <div class="link-row">
-        {% if profile.resume %}<a class="btn btn-small" href="{{ profile.resume.url }}" target="_blank" rel="noopener">Download résumé</a>{% endif %}
-        {% if profile.linkedin_url %}<a class="btn btn-small btn-ghost" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
-        {% if profile.github_url %}<a class="btn btn-small btn-ghost" href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        <a class="btn btn-small" href="{% url 'portfolio:about' %}">More about me</a>
+        <a class="btn btn-small btn-ghost" href="{% url 'portfolio:resume' %}">Résumé</a>
       </div>
     </div>
     <div>
-      {% if profile.intro_video %}
-        <div class="video-frame">
-          <video controls preload="metadata" playsinline>
-            <source src="{{ profile.intro_video.url }}" type="video/mp4">
-            Your browser can't play this video. <a href="{{ profile.intro_video.url }}">Download it</a>.
-          </video>
-        </div>
-      {% elif profile.intro_video_url %}
-        <div class="video-frame">
-          <iframe src="{{ profile.intro_embed_url }}" title="Introduction video" loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        </div>
-      {% endif %}
       {% if profile.skill_list %}
         <h3 class="subhead">Skills & tools</h3>
         <ul class="chips">
           {% for skill in profile.skill_list %}<li>{{ skill }}</li>{% endfor %}
         </ul>
+        <p><a class="text-link" href="{% url 'portfolio:skills' %}">See where I've used them →</a></p>
       {% endif %}
     </div>
   </div>
@@ -88,30 +71,14 @@
 </section>
 
 <section id="contact" class="section">
-  <div class="container contact-grid">
+  <div class="container cta-band">
     <div>
       <h2 class="section-title">Let's talk</h2>
-      <p class="lead">Have a question, an opportunity or feedback on a project? Send me a message.</p>
-      {% if chatbase_bot_id %}
-        <p class="muted">Want a quick answer? <button type="button" class="link-button" data-open-chat>Ask {{ profile.assistant_name }}</button>, my AI assistant.</p>
-      {% endif %}
+      <p class="lead">Have a question, an opportunity or feedback on a project? I'd love to hear from you.</p>
     </div>
-    <div>
-      {% if messages %}
-        {% for message in messages %}<div class="alert alert-{{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
-      {% endif %}
-      <form method="post" action="{% url 'portfolio:home' %}#contact" class="contact-form" novalidate>
-        {% csrf_token %}
-        {{ form.website }}
-        {% for field in form.visible_fields %}
-          <label class="field">
-            <span>{{ field.label }}</span>
-            {{ field }}
-            {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
-          </label>
-        {% endfor %}
-        <button type="submit" class="btn">Send message</button>
-      </form>
+    <div class="link-row">
+      <a class="btn" href="{% url 'portfolio:contact' %}">Contact me</a>
+      {% if chatbase_bot_id %}<button type="button" class="btn btn-ghost" data-open-chat>Ask {{ profile.assistant_name }}</button>{% endif %}
     </div>
   </div>
 </section>

@@ -15,6 +15,7 @@ from django.conf import settings
 from django.core.exceptions import SuspiciousFileOperation
 from django.http import FileResponse, Http404, HttpResponse, StreamingHttpResponse
 from django.utils._os import safe_join
+from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.views.decorators.http import require_safe
 
 _RANGE = re.compile(r"bytes=(\d*)-(\d*)")
@@ -33,6 +34,7 @@ def _read_range(path, start, length):
             yield chunk
 
 
+@xframe_options_sameorigin
 @require_safe
 def serve_media(request, path):
     try:

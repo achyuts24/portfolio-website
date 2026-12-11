@@ -1,10 +1,11 @@
+import re
+
 from django.contrib import messages
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse
 
 from .forms import ContactForm
-from .models import Project
+from .models import Project, SiteProfile
 
 
 def _published():
@@ -12,21 +13,50 @@ def _published():
 
 
 def home(request):
+    featured = _published().filter(is_featured=True)
+    return render(request, "portfolio/home.html", {
+        "projects": featured if featured.exists() else _published(),
+    })
+
+
+def about(request):
+    return render(request, "portfolio/about.html")
+
+
+def skills(request):
+    """Core skills from the profile, plus every tool used in the projects and where."""
+    projects = list(_published())
+    core = []
+    for skill in SiteProfile.load().skill_list:
+        name = skill.split(" (")[0]  # "MCP (Model Context Protocol)" -> "MCP"
+        whole_word = re.compile(rf"\b{re.escape(name)}\b", re.IGNORECASE)
+        used_in = [p for p in projects
+                   if any(whole_word.search(t) for t in p.tech_list)
+                   or whole_word.search(f"{p.title} {p.summary} {p.description}")]
+        core.append({"name": skill, "projects": used_in})
+    tools = {}
+    for project in projects:
+        for tech in project.tech_list:
+            tools.setdefault(tech, []).append(project)
+    tools = sorted(tools.items(), key=lambda item: (-len(item[1]), item[0].lower()))
+    return render(request, "portfolio/skills.html", {"core": core, "tools": tools})
+
+
+def resume(request):
+    return render(request, "portfolio/resume.html")
+
+
+def contact(request):
     if request.method == "POST":
         form = ContactForm(request.POST)
         if form.is_valid():
             if not form.is_spam():
                 form.save()
             messages.success(request, "Thanks for your message! I'll get back to you soon.")
-            return redirect(reverse("portfolio:home") + "#contact")
+            return redirect("portfolio:contact")
     else:
         form = ContactForm()
-
-    featured = _published().filter(is_featured=True)
-    return render(request, "portfolio/home.html", {
-        "projects": featured if featured.exists() else _published(),
-        "form": form,
-    })
+    return render(request, "portfolio/contact.html", {"form": form})
 
 
 def project_list(request):

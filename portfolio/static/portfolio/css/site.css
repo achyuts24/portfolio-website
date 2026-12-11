@@ -83,6 +83,7 @@ p { margin: 0 0 1em; }
 .nav-links { display: flex; align-items: center; gap: 1.6rem; }
 .nav-links a:not(.btn) { color: var(--ink-soft); text-decoration: none; font-weight: 500; }
 .nav-links a:not(.btn):hover { color: var(--accent); }
+.nav-links a.active { color: var(--accent); }
 .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
 .nav-toggle span { display: block; width: 22px; height: 2px; margin: 5px 0; background: var(--ink); border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
 
@@ -246,3 +247,22 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---- About, Skills, Résumé and Contact pages ---- */
+.cta-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.cta-band .link-row { margin: 0; }
+.about-photo { width: 100%; max-width: 360px; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-hover); }
+.ask-box { margin-top: 1.5rem; padding: 1.2rem 1.4rem; border-radius: var(--radius); background: var(--accent-soft); }
+.ask-box p { margin: 0 0 0.8rem; }
+.skill-table { width: 100%; border-collapse: collapse; }
+.skill-table th, .skill-table td { text-align: left; padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.skill-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.skill-table td:first-child { font-weight: 600; white-space: nowrap; padding-right: 1.5rem; }
+.skill-table a.project-link { display: block; }
+@media (max-width: 600px) { .skill-table td:first-child { white-space: normal; } }
+.resume-frame { width: 100%; height: min(1100px, 130vh); border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-alt); }
+@media (max-width: 760px) { .resume-frame { display: none; } }
+.resume-mobile-note { display: none; }
+@media (max-width: 760px) { .resume-mobile-note { display: block; } }
+.tools-label { margin: 1.4rem 0 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.tools-label + .chips { margin-top: 0.5rem; }

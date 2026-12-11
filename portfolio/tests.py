@@ -60,16 +60,43 @@ class PageTests(TestCase):
         self.assertContains(response, "Ask Joey about me")
 
     def test_contact_form(self):
-        response = self.client.post("/", {"name": "Ada", "email": "ada@example.com", "message": "Hi!"})
-        self.assertRedirects(response, "/#contact", fetch_redirect_response=False)
+        response = self.client.post("/contact/", {"name": "Ada", "email": "ada@example.com", "message": "Hi!"})
+        self.assertRedirects(response, "/contact/", fetch_redirect_response=False)
         self.assertEqual(ContactMessage.objects.count(), 1)
+        self.assertContains(self.client.get("/contact/"), "Thanks for your message")
         # Honeypot filled in -> silently dropped
-        self.client.post("/", {"name": "Bot", "email": "b@example.com", "message": "spam", "website": "x"})
+        self.client.post("/contact/", {"name": "Bot", "email": "b@example.com", "message": "spam", "website": "x"})
         self.assertEqual(ContactMessage.objects.count(), 1)
         # Invalid -> errors shown
-        response = self.client.post("/", {"name": "", "email": "nope", "message": ""})
+        response = self.client.post("/contact/", {"name": "", "email": "nope", "message": ""})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(ContactMessage.objects.count(), 1)
+
+    def test_required_pages(self):
+        """The assignment's required pages: Home, About, Projects, detail pages, Skills, Résumé, Contact."""
+        profile = SiteProfile.load()
+        profile.bio = "First paragraph.\n\nSecond paragraph."
+        profile.skills = "Python, LangChain, Power BI"
+        profile.save()
+        for name in ("home", "about", "project_list", "skills", "resume", "contact"):
+            self.assertEqual(self.client.get(reverse(f"portfolio:{name}")).status_code, 200, name)
+        home = self.client.get("/")
+        self.assertContains(home, "First paragraph.")
+        self.assertNotContains(home, "Second paragraph.")  # the full bio is on the About page
+        self.assertContains(self.client.get("/about/"), "Second paragraph.")
+        skills = self.client.get("/skills/")
+        self.assertContains(skills, 'href="/projects/langchain-job-search-agent/"')  # LangChain -> its project
+        self.assertContains(skills, "Coursework and work experience")  # Power BI has no project
+        self.assertContains(self.client.get("/about/"), 'class="active"')
+
+    def test_detail_page_sections(self):
+        project = Project.objects.get(slug="langchain-job-search-agent")
+        project.problem, project.role, project.challenge = "Biz problem.", "I built it.", "The hard part."
+        project.save()
+        page = self.client.get(project.get_absolute_url())
+        for text in ("Business problem", "Tools used", "Key features", "My role", "I built it.",
+                     "Biggest challenge", "The hard part.", "What I learned"):
+            self.assertContains(page, text)
 
 
 class MediaTests(TestCase):

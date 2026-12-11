@@ -1,0 +1,49 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Contact · {{ profile.name }}{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <h1>Let's talk</h1>
+    <p class="lead">Have a question, an opportunity or feedback on a project? Send me a message.</p>
+  </div>
+</header>
+
+<section class="section section-tight">
+  <div class="container contact-grid">
+    <div>
+      <ul class="facts">
+        {% if profile.email %}<li><strong>Email</strong> <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+        {% if profile.linkedin_url %}<li><strong>LinkedIn</strong> <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">{{ profile.linkedin_url|cut:"https://www." }}</a></li>{% endif %}
+        {% if profile.github_url %}<li><strong>GitHub</strong> <a href="{{ profile.github_url }}" target="_blank" rel="noopener">{{ profile.github_url|cut:"https://" }}</a></li>{% endif %}
+        {% if profile.location %}<li><strong>Based in</strong> {{ profile.location }}</li>{% endif %}
+      </ul>
+      {% if chatbase_bot_id %}
+        <div class="ask-box">
+          <p><strong>Want a quick answer?</strong> {{ profile.assistant_name }}, my AI assistant, can answer questions about my experience and projects right away.</p>
+          <button type="button" class="btn btn-small" data-open-chat>Ask {{ profile.assistant_name }}</button>
+        </div>
+      {% endif %}
+    </div>
+    <div>
+      {% if messages %}
+        {% for message in messages %}<div class="alert alert-{{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+      {% endif %}
+      <form method="post" action="{% url 'portfolio:contact' %}" class="contact-form" novalidate>
+        {% csrf_token %}
+        {{ form.website }}
+        {% for field in form.visible_fields %}
+          <label class="field">
+            <span>{{ field.label }}</span>
+            {{ field }}
+            {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </label>
+        {% endfor %}
+        <button type="submit" class="btn">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -30,6 +30,8 @@
     "summary": "An n8n multi-agent workflow that turns a new customer job request into a priced, scheduled quote and emails it to the customer automatically.",
     "description": "My mid-term project: an automated quoting system for a handyman business, built with four AI agents that each handle one part of the job.\r\n\r\n- Trigger: a new job request added to a Google Sheet starts the workflow\r\n- Catalog: it loads the business's service catalog from Google Sheets\r\n- Intake Agent: reads the request and pulls out the job details as structured data\r\n- If the request is unclear, it emails the owner for review instead of guessing\r\n- Pricing Agent: uses three tools (service prices, travel fees and urgency fees) to price the job, then the quote is calculated\r\n- Scheduling Agent: finds a time slot; if there's a conflict, the owner is emailed\r\n- Communication Agent: writes a friendly, professional quote for the customer\r\n- Gmail sends the quote to the customer automatically",
     "problem": "A handyman spends hours reading requests, looking up prices and writing quotes by hand. Slow replies lose customers.",
+    "role": "Individual mid-term project. I designed the workflow, set up the four AI agents and their tools, connected Google Sheets and Gmail, and tested it in n8n running locally on Docker.",
+    "challenge": "Getting four agents to hand clean data to each other. If the Intake Agent misread a request, every later step priced or scheduled the wrong job. I made it return structured output so the next agents could rely on it, and sent unclear requests and scheduling conflicts to the owner by email instead of letting the AI guess.",
     "what_i_learned": "How to design an agent workflow visually, connect an LLM to real tools, and test each node of an automation.",
     "technologies": "n8n, Docker, OpenAI, AI Agents, Google Sheets, Gmail, Structured Output",
     "thumbnail": "projects/thumbnails/AceHandyMan.jpg",
@@ -37,11 +39,11 @@
     "live_url": "",
     "live_url_label": "View workflow",
     "repo_url": "",
-    "order": 1,
+    "order": 2,
     "is_featured": true,
     "is_published": true,
     "created": "2026-12-10T18:21:35.559Z",
-    "updated": "2026-12-10T22:47:03.395Z"
+    "updated": "2026-12-11T01:39:07.694Z"
   }
 },
 {
@@ -54,6 +56,8 @@
     "summary": "A Python chat agent built with LangChain that searches real job listings on Adzuna, asks follow-up questions when it needs more information, and logs every job to a Google Sheet without duplicate rows.",
     "description": "A college student tells the agent their major, interests and location in plain English. The agent decides what to search for, calls the Adzuna jobs API, and answers with a friendly sentence plus a list of real openings with links.\n\n- Chat loop in the terminal. Type \"new\" to start a fresh conversation, like n8n's new-session button\n- An OpenAI model (gpt-4o-mini) decides when and how to call the job search tool\n- If the student leaves out their major, interests or location, the agent asks for them instead of guessing\n- If the first search finds nothing, it broadens the search with related keywords (at most 2 searches)\n- Memory lets the student ask follow-up questions about earlier results without a new search\n- Every reply follows a fixed format (a reply sentence plus a list of jobs), checked with Pydantic\n- Every job it finds is logged to a Google Sheet. If a Job ID is already there, that row is updated instead of a duplicate being added\n\nThe screenshots below are from real runs against the live Adzuna API and a real Google Sheet, covering all four of the lab's tests: a complete request, a vague request, a search that had to be broadened, and repeating a request without creating duplicate rows.",
     "problem": "Earlier in the semester I built a job search agent in n8n, a no-code tool. For this project I rebuilt the same agent in Python with LangChain, to see how each drag-and-drop node maps to real code.",
+    "role": "Individual lab. I rebuilt my n8n job search agent in Python: the Adzuna search tool, the agent and its memory, the Pydantic reply format and the Google Sheets logging, then ran all four of the lab's tests on real data.",
+    "challenge": "Real data broke what worked in testing. Adzuna returns the company and location as objects like {\"display_name\": \"Mars\"}, and the model copied those objects instead of the text, which crashed the reply format. I added a small Pydantic validator that keeps just the name. Signing in to Google Sheets was the other hurdle: the key from my n8n lab was a web-app key, and Python needed a desktop-app key.",
     "what_i_learned": "- How each n8n node becomes code: the AI Agent node is create_agent(), the HTTP Request node is a Python function marked @tool, Simple Memory is a checkpointer, and the Structured Output Parser is a Pydantic model\n- The tool's docstring is what the model reads to decide how to use it, so clear wording matters as much as the code\n- Testing with real data catches problems that fake data misses: Adzuna returns the company as {\"display_name\": \"...\"} instead of plain text, and the model copied that object as-is until I added a small Pydantic validator\n- Memory and duplicate prevention are different jobs: the checkpointer only remembers the conversation, so avoiding duplicate rows needed its own check on Job ID before writing to the Sheet\n- API keys and Google sign-in files belong in a .env file and other private files, never in the code",
     "technologies": "Python, LangChain, OpenAI (gpt-4o-mini), Adzuna API, Google Sheets API, Pydantic, AI Agents, Tool Calling, Structured Output",
     "thumbnail": "projects/thumbnails/langchain_job_agent.jpg",
@@ -61,11 +65,11 @@
     "live_url": "",
     "live_url_label": "View live project",
     "repo_url": "",
-    "order": 2,
+    "order": 3,
     "is_featured": true,
     "is_published": true,
     "created": "2026-12-10T18:21:35.560Z",
-    "updated": "2026-12-11T01:26:56.409Z"
+    "updated": "2026-12-11T01:39:07.695Z"
   }
 },
 {
@@ -77,7 +81,9 @@
     "category": "genai",
     "summary": "A movie trailer and poster series I created for an original film concept using generative AI tools.",
     "description": "An AI-generated movie campaign created for the “$100 Million Movie Challenge,” featuring three movie posters and a 30-second cinematic trailer starring our three team members.\r\n\r\nSet in New York City on a winter night, One More Minute follows three college friends trapped in a repeating minute before a subway disaster. Their attempts to prevent the crash uncover a secret: letting it happen may be the only way to save the city.\r\n\r\nThe project explores prompt engineering, character consistency, visual storytelling, and iterative refinement across AI-generated images and video.\r\n\r\nTechnologies used: Claude, ChatGPT, and InVideo AI.",
-    "problem": "",
+    "problem": "A movie's trailer and poster campaign normally takes a studio months and a large budget. For the \"$100 Million Movie Challenge\", our team tested whether a small team could pitch an original film with a convincing campaign made almost entirely with AI tools.",
+    "role": "Team project with three members, who also star as the three friends in the trailer. Together we developed the story, wrote and refined the prompts, and generated the posters and the 30-second trailer.",
+    "challenge": "Character consistency. AI tools tend to change a person's face, clothes or style from one image or clip to the next. We refined our prompts and reused the same character descriptions across every poster and scene, so the three friends stay recognizable throughout the campaign.",
     "what_i_learned": "I learned how to use Claude, ChatGPT, and InVideo AI to turn an original movie concept into a consistent visual campaign with posters and a 30-second trailer. I strengthened my prompt engineering and storytelling skills by refining AI outputs, maintaining recognizable characters, and communicating a compelling story within a short runtime.",
     "technologies": "ChatGPT, Claude, InVideo AI",
     "thumbnail": "projects/thumbnails/Poster2.png",
@@ -85,11 +91,11 @@
     "live_url": "",
     "live_url_label": "View live project",
     "repo_url": "",
-    "order": 3,
+    "order": 4,
     "is_featured": true,
     "is_published": true,
     "created": "2026-12-10T18:21:35.560Z",
-    "updated": "2026-12-11T00:08:14.822Z"
+    "updated": "2026-12-11T01:39:07.695Z"
   }
 },
 {
@@ -102,6 +108,8 @@
     "summary": "A K-Nearest Neighbors model that recognizes handwritten digits 0–9 with 97.78% accuracy, with a confusion matrix showing exactly where it still makes mistakes.",
     "description": "A classification model that looks at a small image of a handwritten digit and predicts which number (0–9) it is.\r\n\r\n- Used scikit-learn's digits dataset: 1,797 handwritten digits, each an 8×8 pixel image (64 features)\r\n- Split the data into 1,347 training images and 450 test images, so the model is scored on digits it has never seen\r\n- Trained a K-Nearest Neighbors classifier, which labels a new digit by looking at the most similar digits it learned from\r\n- Correctly identified 440 of the 450 test digits: 97.78% accuracy\r\n- Plotted a confusion matrix as a heatmap to see exactly which digits it mixes up\r\n\r\nWhat the confusion matrix showed: the digit 8 was by far the hardest. Only 39 of 44 eights were read correctly. The model mistook 8 for a 3 twice, and for a 1, 2 and 9 once each, so half of all the errors were 8s. That makes sense, because a handwritten 8 shares curves with 3 and 9. To improve the model, I'd start by giving it more examples of 8s.",
     "problem": "Computers don't \"see\" numbers the way people do. The goal was to teach a model to read handwriting, and to look past the overall accuracy score to find exactly which digits it gets wrong.",
+    "role": "Individual class project. I loaded and split the data, trained and evaluated the K-Nearest Neighbors model, and built the confusion matrix to analyze its mistakes.",
+    "challenge": "Looking past the headline number. 97.78% accuracy sounds finished, but it doesn't show where the model fails. The confusion matrix showed that half of all errors were the digit 8, which it confused with 3 and 9. That points to a specific fix: more examples of 8s.",
     "what_i_learned": "The full machine-learning workflow: load data, split it into training and test sets, train, predict and evaluate. A single accuracy number hides a lot. The confusion matrix showed the model's weak spot (the digit 8) in a way 97.78% alone never would.",
     "technologies": "Python, scikit-learn, K-Nearest Neighbors, pandas, Matplotlib, Seaborn",
     "thumbnail": "projects/thumbnails/confusion_matrix.png",
@@ -109,11 +117,11 @@
     "live_url": "",
     "live_url_label": "View live project",
     "repo_url": "https://gist.github.com/achyuts24/0036cbb597643f80270c94e9d4021ec4",
-    "order": 4,
+    "order": 5,
     "is_featured": true,
     "is_published": true,
     "created": "2026-12-10T18:21:35.560Z",
-    "updated": "2026-12-10T23:23:13.495Z"
+    "updated": "2026-12-11T01:39:07.695Z"
   }
 },
 {
@@ -126,6 +134,8 @@
     "summary": "A full-stack Django app that runs pickleball leagues and tournaments: it builds the schedule, collects and verifies scores, and keeps live standings.",
     "description": "A web app for organizing pickleball leagues and one-day tournaments. Organizers set up a competition, players register, the app builds the schedule (who plays whom, on which court, at what time), players enter scores, and anyone can follow the standings on a public page.\n\n- Accounts: sign up and log in with email, password reset, and organizer-only pages\n- Competitions: leagues or tournaments with Beginner / Intermediate / Advanced divisions and Mixed, Men's or Women's Doubles. Several organizers can co-manage one event, and a 4-step wizard sets up dates, courts and games per week\n- Registration: sign up with a partner (who accepts an invitation) or ask to be paired. Skill levels are checked against the division\n- Automatic scheduling: round-robin matchups split across weeks, with courts and times assigned so no team is ever double-booked. Organizers preview the schedule before saving and can move individual matches\n- Score verification: one team enters the score, the other confirms or disputes it, and the organizer resolves disputes. Every change is logged\n- Standings: ranked by wins, then head-to-head, point differential and points scored\n- Public pages: schedule, live scores, standings and results with no login needed, plus a QR code to share at the courts\n- Optional AI assistant (Claude API): describe a league in plain English to pre-fill the setup form, or ask questions like \"who has the most wins?\"\n- Tested with 136 automated tests (pytest), including end-to-end tests of the whole site\n\nTry it with the demo accounts (password: pickleball123):\n- organizer@demo.test: manage the league, schedule and scores\n- alex@demo.test: a player's view, with My schedule and score entry\n\nNote: the app is on Render's free plan, so the first visit can take up to a minute while the server wakes up. The demo data resets each time it restarts.",
     "problem": "Running a pickleball league usually means spreadsheets and group chats: building a fair schedule by hand, chasing people for scores, arguing over results and recalculating standings every week. This app does all of it in one place.",
+    "role": "Individual project. I designed and built the whole app: the data models, the scheduling algorithm, the score verification workflow, the optional AI assistant, the automated tests and the deployment on Render.",
+    "challenge": "The scheduling algorithm. It has to pair every team against every other team, spread the games across weeks, and assign courts and times so no team is ever booked twice at once. I kept that logic in its own service module, let organizers preview the schedule before saving it, and covered it with automated tests.",
     "what_i_learned": "How to design a larger Django project split into separate apps (accounts, leagues, scheduling, scoring), with the business logic kept in service modules and the views kept short. I learned to write a scheduling algorithm that handles real constraints like courts, time slots and no double-booking, and to build a two-sided score confirmation workflow with an audit log. I also covered permissions for organizers versus players, testing with pytest, connecting an AI model safely (it only suggests, and the organizer always saves), and deploying to Render.",
     "technologies": "Python, Django, Bootstrap 5, Claude API, pytest, Render",
     "thumbnail": "projects/thumbnails/pickleball_my_schedule.png",
@@ -133,11 +143,37 @@
     "live_url": "https://pickleball-manager-y7zc.onrender.com/",
     "live_url_label": "Open the app (may take ~1 min to wake)",
     "repo_url": "https://github.com/achyuts24/Pickleball-Manager",
-    "order": 5,
+    "order": 6,
     "is_featured": true,
     "is_published": true,
     "created": "2026-12-10T18:21:35.560Z",
-    "updated": "2026-12-10T23:31:11.667Z"
+    "updated": "2026-12-11T01:39:07.698Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 6,
+  "fields": {
+    "title": "Ace – AI Portfolio Assistant (Chatbase)",
+    "slug": "ace-portfolio-chatbot",
+    "category": "agent",
+    "summary": "An AI chatbot built with Chatbase that answers visitors' questions about me and my projects, using only my résumé, LinkedIn profile and this website as its sources.",
+    "description": "Ace is the chat bubble in the bottom-right corner of every page on this site.\n\n- Answers questions about my experience, skills and projects in plain language\n- Trained only on three sources: my résumé, my LinkedIn profile, and the full text of this website\n- Instructions keep it on topic: it declines questions that have nothing to do with me, and doesn't make things up\n- Privacy rules: it never shares my phone number or home address, and those were removed from its training files before upload\n- \"Ask Ace\" buttons on the Home, About and Contact pages open the chat directly\n- Stays up to date: a Django command I run (export_chatbot_knowledge) turns every project page into a text file, which I upload to Chatbase to retrain Ace whenever the site changes",
+    "problem": "Recruiters and interviewers have only a few minutes to learn about a candidate, and reading a whole portfolio takes longer than that. A chatbot lets them ask exactly what they want to know (\"What has he built with AI agents?\") and get an instant, accurate answer.",
+    "role": "Individual project. I prepared and cleaned the knowledge sources, wrote Ace's instructions and privacy rules, set up and deployed the agent in Chatbase, and embedded it in this Django site.",
+    "challenge": "Keeping the answers accurate and private. My first idea was to upload my résumé and LinkedIn PDFs directly, but they include my phone number and home address. I converted them to text files with that information removed, added instructions that forbid sharing it, and limited Ace to my own sources so it can't invent answers. I also had to remember to retrain Ace every time the website changed, so I added a command that exports the site's content automatically.",
+    "what_i_learned": "- How retrieval-augmented generation (RAG) works in practice: the chatbot finds the most relevant parts of my uploaded sources and answers from them, so the quality of the answers depends on the quality of the sources\n- Instructions act as guardrails: they decide what the bot will and won't talk about\n- Privacy has to be designed in before anything is uploaded, not fixed afterwards\n- A chatbot's knowledge goes stale unless updating it is part of the workflow",
+    "technologies": "Chatbase, RAG, Prompt Engineering, LLMs, Django, JavaScript",
+    "thumbnail": "projects/thumbnails/ace_chatbot.jpg",
+    "workflow_json": "",
+    "live_url": "https://achyut-srinivasan-portfolio.onrender.com/",
+    "live_url_label": "Try Ace (chat bubble, bottom right)",
+    "repo_url": "https://github.com/achyuts24/portfolio-website",
+    "order": 1,
+    "is_featured": true,
+    "is_published": true,
+    "created": "2026-12-11T01:39:07.671Z",
+    "updated": "2026-12-11T01:39:07.694Z"
   }
 },
 {
@@ -333,6 +369,19 @@
     "file": "projects/media/langchain_test_5.png",
     "url": "",
     "order": 5
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 16,
+  "fields": {
+    "project": 6,
+    "kind": "image",
+    "title": "Ace on the live site",
+    "caption": "A visitor asks about my LangChain project, and Ace answers from this website's content.",
+    "file": "projects/media/ace_live_chat.png",
+    "url": "",
+    "order": 1
   }
 }
 ]

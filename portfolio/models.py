@@ -106,6 +106,11 @@ class SiteProfile(models.Model):
         super().save(*args, **kwargs)
 
     @property
+    def bio_intro(self):
+        """The first paragraph of the bio, for the short version on the homepage."""
+        return self.bio.strip().split("\n\n")[0]
+
+    @property
     def skill_list(self):
         return [s.strip() for s in self.skills.split(",") if s.strip()]
 
@@ -135,7 +140,9 @@ class Project(models.Model):
         blank=True,
         help_text="Full write-up. Blank lines start new paragraphs. Lines starting with '- ' become bullet points.",
     )
-    problem = models.TextField(blank=True, help_text="Optional: the problem this project solves.")
+    problem = models.TextField("business problem", blank=True, help_text="The business problem this project solves.")
+    role = models.TextField("my role", blank=True, help_text="Your role / contribution. Say if it was a team project.")
+    challenge = models.TextField("biggest challenge", blank=True, help_text="The hardest part and how you solved it.")
     what_i_learned = models.TextField(blank=True, help_text="Optional: what you learned. Great for interviews.")
     technologies = models.CharField(max_length=300, blank=True, help_text="Comma-separated, e.g. 'Python, LangChain'.")
     thumbnail = models.ImageField(upload_to="projects/thumbnails/", blank=True)

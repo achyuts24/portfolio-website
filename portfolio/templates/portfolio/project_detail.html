@@ -16,9 +16,10 @@
       <p class="lead">{{ project.summary }}</p>
       <div class="link-row">
         {% if project.live_url %}<a class="btn" href="{{ project.live_url }}" target="_blank" rel="noopener">{{ project.live_url_label|default:"View live project" }} ↗</a>{% endif %}
-        {% if project.repo_url %}<a class="btn btn-ghost" href="{{ project.repo_url }}" target="_blank" rel="noopener">Source code ↗</a>{% endif %}
+        {% if project.repo_url %}<a class="btn btn-ghost" href="{{ project.repo_url }}" target="_blank" rel="noopener">{% if "github.com" in project.repo_url %}GitHub{% else %}Source code{% endif %} ↗</a>{% endif %}
       </div>
       {% if project.tech_list %}
+        <p class="tools-label">Tools used</p>
         <ul class="chips">{% for tech in project.tech_list %}<li>{{ tech }}</li>{% endfor %}</ul>
       {% endif %}
     </div>
@@ -67,12 +68,20 @@
   <section class="section section-tight">
     <div class="container narrow prose">
       {% if project.problem %}
-        <h2>The problem</h2>
+        <h2>Business problem</h2>
         {{ project.problem|prose }}
       {% endif %}
       {% if project.description %}
-        <h2>About the project</h2>
+        <h2>Key features</h2>
         {{ project.description|prose }}
+      {% endif %}
+      {% if project.role %}
+        <h2>My role</h2>
+        {{ project.role|prose }}
+      {% endif %}
+      {% if project.challenge %}
+        <h2>Biggest challenge</h2>
+        {{ project.challenge|prose }}
       {% endif %}
       {% if project.what_i_learned %}
         <h2>What I learned</h2>
@@ -84,7 +93,7 @@
   {% if project.images %}
   <section class="section section-tight">
     <div class="container narrow">
-      <h2 class="section-title small">Gallery</h2>
+      <h2 class="section-title small">Screenshots & visuals</h2>
       <div class="gallery">
         {% for item in project.images %}
           <figure class="media-block">

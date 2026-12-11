@@ -114,7 +114,7 @@ class ProjectAdmin(admin.ModelAdmin):
 
     fieldsets = (
         (None, {"fields": ("title", "slug", "category", "summary", "technologies", "thumbnail")}),
-        ("Write-up", {"fields": ("description", "problem", "what_i_learned")}),
+        ("Write-up", {"fields": ("problem", "description", "role", "challenge", "what_i_learned")}),
         ("Links", {"fields": ("live_url", "live_url_label", "repo_url")}),
         ("n8n workflow (for n8n projects)", {"fields": ("workflow_status", "workflow_file", "remove_workflow")}),
         ("Display", {"fields": ("order", "is_featured", "is_published")}),

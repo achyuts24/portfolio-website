@@ -93,8 +93,10 @@ class Command(BaseCommand):
             if site_url:
                 out.append(f"- Project page: {site_url.rstrip('/')}{project.get_absolute_url()}")
             out += ["", _section("Summary", project.summary)]
-            out.append(_section("The problem it solves", project.problem))
-            out.append(_section("About the project", project.description))
+            out.append(_section("Business problem", project.problem))
+            out.append(_section("Key features", project.description))
+            out.append(_section(name.split()[0] + "'s role", project.role))
+            out.append(_section("Biggest challenge", project.challenge))
             out.append(_section("What " + name.split()[0] + " learned", project.what_i_learned))
 
             if project.workflow_json:

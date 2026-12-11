@@ -24,10 +24,13 @@
         <span></span><span></span><span></span>
       </button>
       <nav id="nav-links" class="nav-links">
-        <a href="{% url 'portfolio:home' %}#about">About</a>
-        <a href="{% url 'portfolio:project_list' %}">Projects</a>
-        <a href="{% url 'portfolio:home' %}#contact">Contact</a>
-        {% if profile.resume %}<a class="btn btn-small" href="{{ profile.resume.url }}" target="_blank" rel="noopener">Résumé</a>{% endif %}
+        {% with page=request.resolver_match.url_name %}
+        <a href="{% url 'portfolio:about' %}"{% if page == "about" %} class="active" aria-current="page"{% endif %}>About</a>
+        <a href="{% url 'portfolio:project_list' %}"{% if page == "project_list" or page == "project_detail" %} class="active" aria-current="page"{% endif %}>Projects</a>
+        <a href="{% url 'portfolio:skills' %}"{% if page == "skills" %} class="active" aria-current="page"{% endif %}>Skills</a>
+        <a href="{% url 'portfolio:contact' %}"{% if page == "contact" %} class="active" aria-current="page"{% endif %}>Contact</a>
+        <a class="btn btn-small" href="{% url 'portfolio:resume' %}"{% if page == "resume" %} aria-current="page"{% endif %}>Résumé</a>
+        {% endwith %}
       </nav>
     </div>
   </header>

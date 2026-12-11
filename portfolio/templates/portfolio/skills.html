@@ -1,0 +1,44 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Skills · {{ profile.name }}{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <div class="container narrow">
+    <p class="eyebrow">Skills</p>
+    <h1>Skills & tools</h1>
+    <p class="lead">What I work with, and the projects where you can see each one in action.</p>
+  </div>
+</header>
+
+<section class="section section-tight">
+  <div class="container narrow">
+    <h2 class="section-title small">Core skills</h2>
+    <table class="skill-table">
+      <thead><tr><th scope="col">Skill</th><th scope="col">Used in</th></tr></thead>
+      <tbody>
+        {% for skill in core %}
+          <tr>
+            <td>{{ skill.name }}</td>
+            <td>{% for p in skill.projects %}<a class="project-link" href="{{ p.get_absolute_url }}">{{ p.title }}</a>{% empty %}<span class="muted">Coursework and work experience (see <a href="{% url 'portfolio:resume' %}">résumé</a>)</span>{% endfor %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container narrow">
+    <h2 class="section-title small">Every tool in my projects</h2>
+    <table class="skill-table">
+      <thead><tr><th scope="col">Tool</th><th scope="col">Projects</th></tr></thead>
+      <tbody>
+        {% for tool, used_in in tools %}
+          <tr><td>{{ tool }}</td><td>{% for p in used_in %}<a class="project-link" href="{{ p.get_absolute_url }}">{{ p.title }}</a>{% endfor %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "portfolio/base.html" %}
+{% load portfolio_tags %}
+
+{% block title %}About · {{ profile.name }}{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <div class="container">
+    <p class="eyebrow">About</p>
+    <h1>About me</h1>
+    {% if profile.headline %}<p class="lead">{{ profile.headline }}{% if profile.location %} · {{ profile.location }}{% endif %}</p>{% endif %}
+  </div>
+</header>
+
+<section class="section section-tight">
+  <div class="container about-grid">
+    <div>
+      <div class="prose">{{ profile.bio|prose }}</div>
+      <ul class="facts">
+        {% if profile.location %}<li><strong>Based in</strong> {{ profile.location }}</li>{% endif %}
+        {% if profile.email %}<li><strong>Email</strong> <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+      </ul>
+      <div class="link-row">
+        <a class="btn btn-small" href="{% url 'portfolio:resume' %}">Résumé</a>
+        <a class="btn btn-small btn-ghost" href="{% url 'portfolio:project_list' %}">Projects</a>
+        {% if profile.linkedin_url %}<a class="btn btn-small btn-ghost" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+        {% if profile.github_url %}<a class="btn btn-small btn-ghost" href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      </div>
+    </div>
+    <div>
+      {% if profile.photo %}<img class="about-photo" src="{{ profile.photo.url }}" alt="Photo of {{ profile.name }}">{% endif %}
+      {% if profile.intro_video %}
+        <div class="video-frame">
+          <video controls preload="metadata" playsinline><source src="{{ profile.intro_video.url }}" type="video/mp4"></video>
+        </div>
+      {% elif profile.intro_video_url %}
+        <div class="video-frame">
+          <iframe src="{{ profile.intro_embed_url }}" title="Introduction video" loading="lazy" allowfullscreen></iframe>
+        </div>
+      {% endif %}
+      {% if chatbase_bot_id %}
+        <div class="ask-box">
+          <p><strong>Questions about me?</strong> {{ profile.assistant_name }}, my AI assistant, answers from my résumé, LinkedIn and this website.</p>
+          <button type="button" class="btn btn-small" data-open-chat>Ask {{ profile.assistant_name }}</button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
