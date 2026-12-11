@@ -1,0 +1,33 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Projects · {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Projects</h1>
+    <p class="lead">AI agents, automations, machine learning and web apps I've built.</p>
+    {% if categories|length > 1 %}
+      <nav class="filters" aria-label="Filter projects by category">
+        <a href="{% url 'portfolio:project_list' %}" class="filter{% if not active_category %} is-active{% endif %}">All</a>
+        {% for value, label in categories %}
+          <a href="?category={{ value }}" class="filter{% if active_category == value %} is-active{% endif %}">{{ label }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="card-grid">
+      {% for project in projects %}
+        {% include "portfolio/_project_card.html" %}
+      {% empty %}
+        <p class="muted">No projects in this category yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

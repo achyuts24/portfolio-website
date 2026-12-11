@@ -1,0 +1,201 @@
+# Achyut Srinivasan: portfolio website content
+
+This is everything on Achyut Srinivasan's portfolio website: profile, skills, contact details and projects.
+
+## About
+
+- Name: Achyut Srinivasan
+- Headline: AI Engineer
+- Tagline: I build practical AI tools: agents, automations and machine-learning models.
+- Location: Austin, TX & DFW Metroplex
+
+I’m someone who’s genuinely curious about how technology — especially AI — changes the way we create and think.
+
+I study Management Information Systems and Data Science at Baylor, but a lot of my real learning happens outside the classroom. I spend time building small apps on Replit, experimenting with image generation, testing new AI tools, and exploring how different models respond to different prompts. I enjoy seeing what these systems can do when you push them creatively and practically.
+
+I’m especially interested in AI agents and how everyday users can leverage AI to build things faster, think clearer, and explore ideas they normally wouldn’t. For me, it’s less about writing complex code and more about interacting with the tools — understanding their strengths, their limits, and how they can actually be useful.
+
+Outside of internships and leadership roles, I like making AI feel less intimidating and more accessible through conversations, workshops, and hands-on experimentation.
+
+Always exploring what’s possible.
+
+## Skills listed on the website
+
+AI Agents, LLMs, RAG, MCP (Model Context Protocol), Prompt Engineering, LangChain, Machine Learning, NLP, Python, SQL, Power BI, Microsoft Excel (Advanced), GitHub
+
+## How to contact Achyut Srinivasan
+
+- Email: achyut.sriniv@gmail.com
+- LinkedIn: https://www.linkedin.com/in/achyutsrinivasan
+- GitHub: https://github.com/achyuts24
+- The contact form at the bottom of the portfolio home page
+- A résumé (PDF) can be downloaded from the portfolio website (the Résumé button at the top).
+
+## Projects on the website (5)
+
+### Ace Handyman Services – Multi-Agent Quoting System (n8n)
+
+- Category: Automation
+- Technologies: n8n, Docker, OpenAI, AI Agents, Google Sheets, Gmail, Structured Output
+
+**Summary:**
+An n8n multi-agent workflow that turns a new customer job request into a priced, scheduled quote and emails it to the customer automatically.
+
+**The problem it solves:**
+A handyman spends hours reading requests, looking up prices and writing quotes by hand. Slow replies lose customers.
+
+**About the project:**
+My mid-term project: an automated quoting system for a handyman business, built with four AI agents that each handle one part of the job.
+
+- Trigger: a new job request added to a Google Sheet starts the workflow
+- Catalog: it loads the business's service catalog from Google Sheets
+- Intake Agent: reads the request and pulls out the job details as structured data
+- If the request is unclear, it emails the owner for review instead of guessing
+- Pricing Agent: uses three tools (service prices, travel fees and urgency fees) to price the job, then the quote is calculated
+- Scheduling Agent: finds a time slot; if there's a conflict, the owner is emailed
+- Communication Agent: writes a friendly, professional quote for the customer
+- Gmail sends the quote to the customer automatically
+
+**What Achyut learned:**
+How to design an agent workflow visually, connect an LLM to real tools, and test each node of an automation.
+
+**n8n workflow:**
+The project page shows the real n8n workflow as an interactive diagram. It has 27 nodes: Google Sheets Trigger, Get Catalog, Build Catalog, OpenAI Chat Model, Structured Output Parser, Intake Agent, Needs Clarification?, Email Owner: Clarification, Pricing Agent, OpenAI Chat Model1, Structured Output Parser1, Travel Fees Tool, Service Prices Tool, Urgency Fees Tool, Calculate Quote, Scheduling Context, Structured Output Parser2, OpenAI Chat Model2, Scheduling Agent, Scheduling Conflict?, OpenAI Chat Model3, Structured Output Parser3, Communication Agent, Send Customer Quote, Email Owner: Conflict, End: Quote Sent, End: Needs Review.
+
+### AI Job Search Agent (LangChain + Adzuna)
+
+- Category: AI Agent
+- Technologies: Python, LangChain, OpenAI (gpt-4o-mini), Adzuna API, Pydantic, AI Agents, Tool Calling, Structured Output
+
+**Summary:**
+A Python chat agent built with LangChain that searches real job listings on Adzuna, asks follow-up questions when it needs more information, and replies with a short list of matching jobs.
+
+**The problem it solves:**
+Earlier in the semester I built a job search agent in n8n, a no-code tool. For this project I rebuilt the same agent in Python with LangChain, to see how each drag-and-drop node maps to real code.
+
+**About the project:**
+A college student tells the agent their major, interests and location in plain English. The agent decides what to search for, calls the Adzuna jobs API, and answers with a friendly sentence plus a list of real openings with links.
+
+- Chat loop in the terminal. Type "new" to start a fresh conversation, like n8n's new-session button
+- An OpenAI model (gpt-4o-mini) decides when and how to call the job search tool
+- If the student leaves out their major, interests or location, the agent asks for them instead of guessing
+- If the first search finds nothing, it broadens the search with related keywords (at most 2 searches)
+- Memory lets the student ask follow-up questions about earlier results without a new search
+- Every reply follows a fixed format (a reply sentence plus a list of jobs), checked with Pydantic
+- Optional Google Sheets logging that updates a row by Job ID instead of adding a duplicate
+
+The screenshots below are from real runs against the live Adzuna API, covering the lab's test cases: a complete request, a vague request, and a search that had to be broadened.
+
+**What Achyut learned:**
+- How each n8n node becomes code: the AI Agent node is create_agent(), the HTTP Request node is a Python function marked @tool, Simple Memory is a checkpointer, and the Structured Output Parser is a Pydantic model
+- The tool's docstring is what the model reads to decide how to use it, so clear wording matters as much as the code
+- Testing with real data catches problems that fake data misses: Adzuna returns the company as {"display_name": "..."} instead of plain text, and the model copied that object as-is until I added a small Pydantic validator
+- API keys belong in a .env file, never in the code
+
+**Videos and images on the project page:**
+- Image: Complete request + memory (E1: a marketing junior asks for internships near Chicago. The agent searches Adzuna once and lists real openings. The follow-up question is answered from memory, with no new search.)
+- Image: Incomplete request (E2: "find me a job" is too vague, so the agent asks for major, interests and location first, then searches.)
+- Image: Broadening a search (E3: "marine biology" near Waco returns 0 jobs, so the agent retries with related keywords (what_or) and finds 10.)
+
+### “One More Minute” – AI-Generated Movie Trailer
+
+- Category: Generative AI
+- Technologies: ChatGPT, Claude, InVideo AI
+
+**Summary:**
+A movie trailer and poster series I created for an original film concept using generative AI tools.
+
+**About the project:**
+An AI-generated movie campaign created for the “$100 Million Movie Challenge,” featuring three movie posters and a 30-second cinematic trailer starring our three team members.
+
+Set in New York City on a winter night, One More Minute follows three college friends trapped in a repeating minute before a subway disaster. Their attempts to prevent the crash uncover a secret: letting it happen may be the only way to save the city.
+
+The project explores prompt engineering, character consistency, visual storytelling, and iterative refinement across AI-generated images and video.
+
+Technologies used: Claude, ChatGPT, and InVideo AI.
+
+**What Achyut learned:**
+I learned how to use Claude, ChatGPT, and InVideo AI to turn an original movie concept into a consistent visual campaign with posters and a 30-second trailer. I strengthened my prompt engineering and storytelling skills by refining AI outputs, maintaining recognizable characters, and communicating a compelling story within a short runtime.
+
+**Videos and images on the project page:**
+- Video
+- Image
+- Image
+- Image
+
+### Handwritten Digit Recognition (Machine Learning)
+
+- Category: Machine Learning
+- Technologies: Python, scikit-learn, K-Nearest Neighbors, pandas, Matplotlib, Seaborn
+- Source code: https://gist.github.com/achyuts24/0036cbb597643f80270c94e9d4021ec4
+
+**Summary:**
+A K-Nearest Neighbors model that recognizes handwritten digits 0–9 with 97.78% accuracy, with a confusion matrix showing exactly where it still makes mistakes.
+
+**The problem it solves:**
+Computers don't "see" numbers the way people do. The goal was to teach a model to read handwriting, and to look past the overall accuracy score to find exactly which digits it gets wrong.
+
+**About the project:**
+A classification model that looks at a small image of a handwritten digit and predicts which number (0–9) it is.
+
+- Used scikit-learn's digits dataset: 1,797 handwritten digits, each an 8×8 pixel image (64 features)
+- Split the data into 1,347 training images and 450 test images, so the model is scored on digits it has never seen
+- Trained a K-Nearest Neighbors classifier, which labels a new digit by looking at the most similar digits it learned from
+- Correctly identified 440 of the 450 test digits: 97.78% accuracy
+- Plotted a confusion matrix as a heatmap to see exactly which digits it mixes up
+
+What the confusion matrix showed: the digit 8 was by far the hardest. Only 39 of 44 eights were read correctly. The model mistook 8 for a 3 twice, and for a 1, 2 and 9 once each, so half of all the errors were 8s. That makes sense, because a handwritten 8 shares curves with 3 and 9. To improve the model, I'd start by giving it more examples of 8s.
+
+**What Achyut learned:**
+The full machine-learning workflow: load data, split it into training and test sets, train, predict and evaluate. A single accuracy number hides a lot. The confusion matrix showed the model's weak spot (the digit 8) in a way 97.78% alone never would.
+
+**Videos and images on the project page:**
+- Image: Confusion matrix
+- Image: Sample training digits
+
+### Pickleball Manager – League & Tournament App
+
+- Category: Web App
+- Technologies: Python, Django, Bootstrap 5, Claude API, pytest, Render
+- Live link: https://pickleball-manager-y7zc.onrender.com/
+- Source code: https://github.com/achyuts24/Pickleball-Manager
+
+**Summary:**
+A full-stack Django app that runs pickleball leagues and tournaments: it builds the schedule, collects and verifies scores, and keeps live standings.
+
+**The problem it solves:**
+Running a pickleball league usually means spreadsheets and group chats: building a fair schedule by hand, chasing people for scores, arguing over results and recalculating standings every week. This app does all of it in one place.
+
+**About the project:**
+A web app for organizing pickleball leagues and one-day tournaments. Organizers set up a competition, players register, the app builds the schedule (who plays whom, on which court, at what time), players enter scores, and anyone can follow the standings on a public page.
+
+- Accounts: sign up and log in with email, password reset, and organizer-only pages
+- Competitions: leagues or tournaments with Beginner / Intermediate / Advanced divisions and Mixed, Men's or Women's Doubles. Several organizers can co-manage one event, and a 4-step wizard sets up dates, courts and games per week
+- Registration: sign up with a partner (who accepts an invitation) or ask to be paired. Skill levels are checked against the division
+- Automatic scheduling: round-robin matchups split across weeks, with courts and times assigned so no team is ever double-booked. Organizers preview the schedule before saving and can move individual matches
+- Score verification: one team enters the score, the other confirms or disputes it, and the organizer resolves disputes. Every change is logged
+- Standings: ranked by wins, then head-to-head, point differential and points scored
+- Public pages: schedule, live scores, standings and results with no login needed, plus a QR code to share at the courts
+- Optional AI assistant (Claude API): describe a league in plain English to pre-fill the setup form, or ask questions like "who has the most wins?"
+- Tested with 136 automated tests (pytest), including end-to-end tests of the whole site
+
+Try it with the demo accounts (password: pickleball123):
+- organizer@demo.test: manage the league, schedule and scores
+- alex@demo.test: a player's view, with My schedule and score entry
+
+Note: the app is on Render's free plan, so the first visit can take up to a minute while the server wakes up. The demo data resets each time it restarts.
+
+**What Achyut learned:**
+How to design a larger Django project split into separate apps (accounts, leagues, scheduling, scoring), with the business logic kept in service modules and the views kept short. I learned to write a scheduling algorithm that handles real constraints like courts, time slots and no double-booking, and to build a two-sided score confirmation workflow with an audit log. I also covered permissions for organizers versus players, testing with pytest, connecting an AI model safely (it only suggests, and the organizer always saves), and deploying to Render.
+
+**Videos and images on the project page:**
+- Image: My schedule (player view) (A player sees their next game, court, partner and opponents, plus any scores that need their action.)
+- Image: Court schedule (organizer view) (The automatically generated court-by-time grid for each week. Organizers can edit any match.)
+- Image: Score review (organizer view) (Every match with its status: confirmed, waiting for confirmation, or disputed and needing the organizer to resolve it.)
+- Image: Live standings (public page) (Anyone can follow along without logging in. Standings refresh every 30 seconds.)
+
+## GitHub
+
+- Profile: https://github.com/achyuts24
+- Code snippet (GitHub Gist): https://gist.github.com/achyuts24/0036cbb597643f80270c94e9d4021ec4
+- Public repository: https://github.com/achyuts24/Pickleball-Manager

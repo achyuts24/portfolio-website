@@ -1,0 +1,21 @@
+<article class="card">
+  <a class="card-media cat-{{ project.category }}{% if project.thumbnail_is_portrait %} is-portrait{% endif %}" href="{{ project.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+    {% if project.thumbnail %}
+      {% if project.thumbnail_is_portrait %}<img class="card-media-backdrop" src="{{ project.thumbnail.url }}" alt="" loading="lazy">{% endif %}
+      <img class="card-media-img" src="{{ project.thumbnail.url }}" alt="" loading="lazy">
+    {% else %}
+      <span class="card-glyph">{{ project.get_category_display }}</span>
+    {% endif %}
+    {% if project.has_video %}<span class="badge badge-video">▶ Video</span>{% endif %}
+  </a>
+  <div class="card-body">
+    <p class="card-cat">{{ project.get_category_display }}</p>
+    <h3 class="card-title"><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h3>
+    <p class="card-summary">{{ project.summary }}</p>
+    {% if project.tech_list %}
+      <ul class="chips chips-small">
+        {% for tech in project.tech_list|slice:":4" %}<li>{{ tech }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</article>

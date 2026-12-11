@@ -1,0 +1,67 @@
+# Achyut Srinivasan – Résumé
+
+Location: Austin, TX & DFW Metroplex
+Email: achyut.sriniv@gmail.com
+LinkedIn: linkedin.com/in/achyutsrinivasan
+GitHub: github.com/achyuts24
+
+## Summary
+AI-focused MIS student with hands-on experience in Generative AI, LLMs, and AI advisory consulting across Big 4 engagements. Pursuing AI Strategy, AI Engineering, and Forward Deployed roles where data-driven insights and client-facing AI solutions drive strategic transformation. Experienced in building AI agents, RAG systems, and enterprise AI workflows.
+
+## Education
+**Baylor University**, Waco, TX (Expected May 2027)
+- B.B.A., Management Information Systems; Minor in Data Science
+- Major GPA: 4.00 / 4.00
+- Activities: Alpha Kappa Psi Business Fraternity – Director of Professional Development
+- Honors: Dean's List, Dean's AI Advisory Council
+
+## Experience
+
+### PwC (PricewaterhouseCoopers): AI Engineering Intern – Advisory
+Dallas, TX | June 2026 – August 2026
+- Built an MCP server integrating GitHub and Jira with an internal AI-powered ERP platform, enabling PwC advisors to automate deliverable workflows and surface real-time project context across engineering and client-facing workstreams.
+- Engineered a RAG pipeline ingesting meeting transcripts and client documents into a vector database using Python, TypeScript, and Claude API, enabling advisors to query institutional knowledge and retrieve engagement-specific insights through natural language.
+
+### KPMG US: Embark Scholar Intern – Technology
+Dallas, TX | June 2025 – August 2025
+
+Advisory Rotation – ERP & Generative AI Consulting
+- Delivered a client-facing Generative AI-powered RFP proposal with strategic recommendations for a simulated ERP transformation, addressing post-acquisition implementation challenges across cross-functional stakeholder workstreams.
+- Designed an agent-to-agent model using a Generative Workflow Engine (GWE) to drive digital transformation and optimize cross-entity operational alignment post-acquisition, delivering data-driven insights to engagement leadership.
+
+Audit Rotation – Technology Assurance (MoneyGram Engagement)
+- Performed IT audit procedures for MoneyGram, assessing GITCs, user access, and security protocols in alignment with SOX and internal compliance standards.
+- Documented system walkthroughs by capturing screenshots, control narratives, and Excel workpapers, ensuring audit trail completeness within KPMG Clara.
+
+Tax Rotation – Asset Management
+- Analyzed the preparation process of tax returns (Form 1065, Schedule K-1) for asset management clients, focusing on compliance and fund-level tax structures.
+
+### Ema Unlimited: Product Management Intern
+Remote | May 2025 – June 2025
+- Designed an evaluation framework to assess 3+ AI agent tools across usability, customization, integration, and output quality across multiple platforms.
+- Delivered a comparative report with strengths, gaps, and recommendations that directly informed the team's AI tooling strategy.
+
+### Alpha Kappa Psi Business Fraternity – Baylor Chapter: Director of Professional Development
+Waco, TX | December 2024 – Present
+- Founded and led AID (Artificial Intelligence Development), the chapter's largest workshop series, covering vibe coding, AI agents, and AI's role across accounting, finance, and technology.
+- Organized a LinkedIn workshop on profile optimization, personal branding, and networking for chapter members.
+
+### CA-One Tech Cloud Inc. (Ezyhire): Software Engineering Intern
+Remote | June 2024 – August 2024
+- Built an AI-driven interview question system using Python and LLMs, generating role-tailored questions from job descriptions via prompt engineering.
+- Iteratively optimized prompts to improve output accuracy and alignment with role complexity and industry requirements.
+
+## Projects (from the résumé)
+
+### ClarityAI – AI-Powered Due Diligence Platform (Feb 2026 – Mar 2026)
+- Built an AI-powered due diligence platform using LLMs and Retrieval-Augmented Generation (RAG) to analyze documents, transcripts, and research sources, surfacing risks, opportunities, and strategic insights.
+- Developed an AI-driven research workflow and analytics dashboard with document ingestion, insight scoring, data visualizations, and automated PDF due diligence report generation.
+
+### NBA Playoff Performance Dashboard (March 2025)
+- Built an interactive Power BI dashboard analyzing NBA player and team performance trends using ETL workflows, DAX calculations, Python, and SQL.
+
+## Skills & Certifications
+- Programming & Data: Python, SQL, Pandas, NumPy, R, REST APIs, ETL/ELT, Power BI, Microsoft Excel (Advanced)
+- AI & Machine Learning: LLMs, Prompt Engineering, AI Agents, LangChain, Flowise, Machine Learning, NLP
+- Cloud & Tools: AWS (Lambda, S3, Glue), GitHub
+- Certifications: IBM Generative AI: Prompt Engineering Basics; IBM Python for Data Science, AI & Development; Google Data Analytics

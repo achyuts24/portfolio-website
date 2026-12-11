@@ -1,0 +1,66 @@
+# Achyut Srinivasan – LinkedIn profile
+
+Headline: Incoming AI Engineer @ PwC | Management Information Systems and Data Science @ Baylor University
+Location: Austin, Texas, United States
+LinkedIn: www.linkedin.com/in/achyutsrinivasan
+Email: achyut.sriniv@gmail.com
+
+## Top Skills
+- GitHub
+- Model Context Protocol (MCP)
+- Full-Stack Development
+
+## Languages
+- Tamil (Native or Bilingual)
+- English (Native or Bilingual)
+
+## Certifications
+- Generative AI: Prompt Engineering Basics
+- Foundations: Data, Data, Everywhere
+- Python for Data Science, AI & Development
+- What Is Generative AI?
+- Career Essentials in Generative AI by Microsoft and LinkedIn
+
+## Summary
+I'm someone who's genuinely curious about how technology — especially AI — changes the way we create and think. I study Management Information Systems and Data Science at Baylor, but a lot of my real learning happens outside the classroom. I spend time building small apps on Replit, experimenting with image generation, testing new AI tools, and exploring how different models respond to different prompts. I enjoy seeing what these systems can do when you push them creatively and practically. I'm especially interested in AI agents and how everyday users can leverage AI to build things faster, think clearer, and explore ideas they normally wouldn't. For me, it's less about writing complex code and more about interacting with the tools — understanding their strengths, their limits, and how they can actually be useful. Outside of internships and leadership roles, I like making AI feel less intimidating and more accessible through conversations, workshops, and hands-on experimentation. Always exploring what's possible.
+
+## Experience
+
+### PwC: AI Engineering Intern
+June 2026 - August 2026 (3 months) | Dallas, Texas, United States
+Full-stack dev in the Commercial Technology & Innovation (CT&I) practice
+
+### Alpha Kappa Psi (1 year 6 months)
+
+Director of Professional Development
+May 2025 - May 2026 (1 year 1 month) | Waco, Texas, United States
+- Founded and led AID (Artificial Intelligence Development)
+
+Professional Chair
+December 2024 - May 2025 (6 months) | Waco, Texas, United States
+- Designed and led AI workshops introducing members to prompt engineering & LLM fine tuning
+
+### KPMG US: Embark Scholar Intern - Technology
+June 2025 - August 2025 (3 months) | Dallas, Texas, United States
+Rotational - Advisory (FDD & ERP Consulting), Audit (Technology Assurance), Tax (Asset Management)
+
+### Ema Unlimited: Product Manager Intern
+May 2025 - June 2025 (2 months)
+
+### Baylor University - Hankamer School of Business (8 months)
+
+Economics Research Assistant
+September 2024 - April 2025 (8 months) | Waco, Texas, United States
+- Conducting data cleaning and preprocessing for survey responses and qualitative inputs related to student caning practices in Uganda.
+
+Generative AI Research Assistant
+September 2024 - April 2025 (8 months) | Waco, Texas, United States
+- Developing a dynamic forecasting system for 1st quarter EPS, Revenue, and Stock Prices of S&P 500 companies using multiple ChatGPT models (o1-preview, GPT-4o, GPT-3.5 Turbo), applying narrative-driven prediction techniques.
+
+### ezyhire: Intern
+June 2024 - August 2024 (3 months)
+- Developed an AI-driven system utilizing Large Language Models (LLMs) for generating interview questions based on job descriptions.
+
+## Education
+Baylor University - Hankamer School of Business
+Bachelor of Business Administration - BBA, Management Information Systems, Data Science (August 2023 - May 2027)

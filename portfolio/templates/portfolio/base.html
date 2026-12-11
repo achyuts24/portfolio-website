@@ -1,0 +1,83 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.name }} · Portfolio{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ profile.headline }} – {{ profile.tagline }}{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'portfolio/css/site.css' %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234338ca'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>{{ profile.initials }}</text></svg>">
+</head>
+<body class="{% block body_class %}{% endblock %}{% if chatbase_bot_id %} has-chat{% endif %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="{% url 'portfolio:home' %}">
+        <span class="brand-mark">{{ profile.initials }}</span>
+        <span class="brand-name">{{ profile.name }}</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-links" class="nav-links">
+        <a href="{% url 'portfolio:home' %}#about">About</a>
+        <a href="{% url 'portfolio:project_list' %}">Projects</a>
+        <a href="{% url 'portfolio:home' %}#contact">Contact</a>
+        {% if profile.resume %}<a class="btn btn-small" href="{{ profile.resume.url }}" target="_blank" rel="noopener">Résumé</a>{% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© {% now "Y" %} {{ profile.name }}. Built with Django.</p>
+      <div class="footer-links">
+        {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+        {% if profile.email %}<a href="mailto:{{ profile.email }}">Email</a>{% endif %}
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'portfolio/js/site.js' %}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+
+  {% if chatbase_bot_id %}
+  {# Chatbase AI assistant: answers visitors' questions about you. Set the bot ID in Admin → Site profile. #}
+  {{ chatbase_bot_id|json_script:"chatbase-bot-id" }}
+  <script>
+  (function () {
+    var botId = JSON.parse(document.getElementById("chatbase-bot-id").textContent);
+    if (!window.chatbase || window.chatbase("getState") !== "initialized") {
+      window.chatbase = function () {
+        if (!window.chatbase.q) { window.chatbase.q = []; }
+        window.chatbase.q.push(arguments);
+      };
+      window.chatbase = new Proxy(window.chatbase, {
+        get: function (target, prop) {
+          if (prop === "q") { return target.q; }
+          return function () { return target.apply(null, [prop].concat([].slice.call(arguments))); };
+        }
+      });
+    }
+    function onLoad() {
+      var script = document.createElement("script");
+      script.src = "https://www.chatbase.co/embed.min.js";
+      script.id = botId;
+      script.domain = "www.chatbase.co";
+      document.body.appendChild(script);
+    }
+    if (document.readyState === "complete") { onLoad(); } else { window.addEventListener("load", onLoad); }
+  })();
+  </script>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,312 @@
+[
+{
+  "model": "portfolio.siteprofile",
+  "pk": 1,
+  "fields": {
+    "name": "Achyut Srinivasan",
+    "headline": "AI Engineer",
+    "tagline": "I build practical AI tools: agents, automations and machine-learning models.",
+    "bio": "I’m someone who’s genuinely curious about how technology — especially AI — changes the way we create and think.\r\n\r\nI study Management Information Systems and Data Science at Baylor, but a lot of my real learning happens outside the classroom. I spend time building small apps on Replit, experimenting with image generation, testing new AI tools, and exploring how different models respond to different prompts. I enjoy seeing what these systems can do when you push them creatively and practically.\r\n\r\nI’m especially interested in AI agents and how everyday users can leverage AI to build things faster, think clearer, and explore ideas they normally wouldn’t. For me, it’s less about writing complex code and more about interacting with the tools — understanding their strengths, their limits, and how they can actually be useful.\r\n\r\nOutside of internships and leadership roles, I like making AI feel less intimidating and more accessible through conversations, workshops, and hands-on experimentation.\r\n\r\nAlways exploring what’s possible.",
+    "photo": "profile/Achyut_Headshot.jpg",
+    "resume": "profile/Achyut_Srinivasan_-_Resume.pdf",
+    "intro_video": "",
+    "intro_video_url": "",
+    "location": "Austin, TX & DFW Metroplex",
+    "email": "achyut.sriniv@gmail.com",
+    "linkedin_url": "https://www.linkedin.com/in/achyutsrinivasan",
+    "github_url": "https://github.com/achyuts24",
+    "skills": "AI Agents, LLMs, RAG, MCP (Model Context Protocol), Prompt Engineering, LangChain, Machine Learning, NLP, Python, SQL, Power BI, Microsoft Excel (Advanced), GitHub",
+    "assistant_name": "Ace",
+    "chatbase_bot_id": "geGWaft0nQvjgQz2G8GEu"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 1,
+  "fields": {
+    "title": "Ace Handyman Services – Multi-Agent Quoting System (n8n)",
+    "slug": "n8n-handyman-agent",
+    "category": "automation",
+    "summary": "An n8n multi-agent workflow that turns a new customer job request into a priced, scheduled quote and emails it to the customer automatically.",
+    "description": "My mid-term project: an automated quoting system for a handyman business, built with four AI agents that each handle one part of the job.\r\n\r\n- Trigger: a new job request added to a Google Sheet starts the workflow\r\n- Catalog: it loads the business's service catalog from Google Sheets\r\n- Intake Agent: reads the request and pulls out the job details as structured data\r\n- If the request is unclear, it emails the owner for review instead of guessing\r\n- Pricing Agent: uses three tools (service prices, travel fees and urgency fees) to price the job, then the quote is calculated\r\n- Scheduling Agent: finds a time slot; if there's a conflict, the owner is emailed\r\n- Communication Agent: writes a friendly, professional quote for the customer\r\n- Gmail sends the quote to the customer automatically",
+    "problem": "A handyman spends hours reading requests, looking up prices and writing quotes by hand. Slow replies lose customers.",
+    "what_i_learned": "How to design an agent workflow visually, connect an LLM to real tools, and test each node of an automation.",
+    "technologies": "n8n, Docker, OpenAI, AI Agents, Google Sheets, Gmail, Structured Output",
+    "thumbnail": "projects/thumbnails/AceHandyMan.jpg",
+    "workflow_json": "{\"name\": \"Ace Handy Man Services\", \"nodes\": [{\"parameters\": {\"pollTimes\": {\"item\": [{\"mode\": \"everyMinute\"}]}, \"documentId\": {\"__rl\": true, \"value\": \"1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo\", \"mode\": \"list\", \"cachedResultName\": \"Ace Handy Man Services\", \"cachedResultUrl\": \"https://docs.google.com/spreadsheets/d/1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo/edit?usp=drivesdk\"}, \"sheetName\": {\"__rl\": true, \"value\": 1416634946, \"mode\": \"list\", \"cachedResultName\": \"Customer_Responses\", \"cachedResultUrl\": \"https://docs.google.com/spreadsheets/d/1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo/edit#gid=1416634946\"}, \"event\": \"rowAdded\", \"options\": {}}, \"name\": \"Google Sheets Trigger\", \"type\": \"n8n-nodes-base.googleSheetsTrigger\", \"typeVersion\": 1, \"position\": [0, 0]}, {\"parameters\": {\"documentId\": {\"__rl\": true, \"value\": \"1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo\", \"mode\": \"list\", \"cachedResultName\": \"Ace Handy Man Services\", \"cachedResultUrl\": \"https://docs.google.com/spreadsheets/d/1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo/edit?usp=drivesdk\"}, \"sheetName\": {\"__rl\": true, \"value\": 816494223, \"mode\": \"list\", \"cachedResultName\": \"Service_Prices\", \"cachedResultUrl\": \"https://docs.google.com/spreadsheets/d/1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo/edit#gid=816494223\"}, \"options\": {}}, \"name\": \"Get Catalog\", \"type\": \"n8n-nodes-base.googleSheets\", \"typeVersion\": 4.7, \"position\": [224, 0]}, {\"parameters\": {\"jsCode\": \"// Keep only active services and turn them into one list for the Intake Agent\\nconst rows = $input.all().map(item => item.json);\\nconst active = rows.filter(r => String(r['Active']).trim().toLowerCase() === 'yes');\\nconst catalog = active.map(r => `${r['Service ID']} | ${r['Service Name']}`).join('\\\\n');\\nreturn [{ json: { catalog, active_count: active.length } }];\"}, \"name\": \"Build Catalog\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [448, 0]}, {\"parameters\": {\"model\": {\"__rl\": true, \"value\": \"gpt-4o-mini\", \"mode\": \"list\", \"cachedResultName\": \"gpt-4o-mini\"}, \"builtInTools\": {}, \"options\": {}}, \"name\": \"OpenAI Chat Model\", \"type\": \"@n8n/n8n-nodes-langchain.lmChatOpenAi\", \"typeVersion\": 1.3, \"position\": [528, 208]}, {\"parameters\": {\"jsonSchemaExample\": \"{\\n  \\\"customer_name\\\": \\\"John Smith\\\",\\n  \\\"email\\\": \\\"hidden@example.com\\\",\\n  \\\"phone\\\": \\\"2545550100\\\",\\n  \\\"service_address\\\": \\\"123 Main Street, Waco, TX\\\",\\n  \\\"zip_code\\\": \\\"76706\\\",\\n  \\\"original_description\\\": \\\"My kitchen faucet is leaking badly...\\\",\\n  \\\"service_id\\\": \\\"S001\\\",\\n  \\\"service_name\\\": \\\"Faucet Replacement\\\",\\n  \\\"match_reasoning\\\": \\\"Customer says the faucet needs to be replaced.\\\",\\n  \\\"requested_date\\\": \\\"10/15/2026\\\",\\n  \\\"preferred_time\\\": \\\"Morning\\\",\\n  \\\"urgency_level\\\": \\\"High\\\",\\n  \\\"needs_review\\\": false,\\n  \\\"review_reason\\\": \\\"\\\"\\n}\"}, \"name\": \"Structured Output Parser\", \"type\": \"@n8n/n8n-nodes-langchain.outputParserStructured\", \"typeVersion\": 1.3, \"position\": [848, 208]}, {\"parameters\": {\"promptType\": \"define\", \"text\": \"=Classify this customer request.\\n\\nACTIVE SERVICE CATALOG (Service ID | Service Name):\\n{{ $('Build Catalog').first().json.catalog }}\\n\\nCUSTOMER SUBMISSION:\\nCustomer Name: {{ $('Google Sheets Trigger').first().json['Customer Name'] }}\\nEmail: {{ $('Google Sheets Trigger').first().json['Email Address'] }}\\nPhone: {{ $('Google Sheets Trigger').first().json['Phone Number'] }}\\nService Address: {{ $('Google Sheets Trigger').first().json['Service Address'] }}\\nZIP Code: {{ $('Google Sheets Trigger').first().json['ZIP Code'] }}\\nDescription of Issue: {{ $('Google Sheets Trigger').first().json['Description of Issue'] }}\\nRequested Appointment Date: {{ $('Google Sheets Trigger').first().json['Requested Appointment Date'] }}\\nPreferred Appointment Time: {{ $('Google Sheets Trigger').first().json['Preferred Appointment Time'] }}\\nUrgency Level: {{ $('Google Sheets Trigger').first().json['Urgency Level'] }}\", \"hasOutputParser\": true, \"options\": {\"systemMessage\": \"You are the Intake Agent for a handyman company. Your only job is to understand the customer's request and organize it. You never price or schedule.\\n\\nRules:\\n1. Choose exactly one service from the ACTIVE SERVICE CATALOG. Never invent a service or ID.\\n2. Match on meaning, not exact words.\\n3. If the customer wants something new, or says replace, install, or bought a new item, choose the Replacement/Installation service. If they only want something broken fixed, choose the Repair service.\\n4. Set needs_review to true and explain in review_reason when: no service fits, the description is too vague, or it covers two or more services. Otherwise needs_review is false and review_reason is \\\"\\\".\\n5. If needs_review is true, set service_id and service_name to \\\"UNMATCHED\\\".\\n6. Copy customer details exactly as given. Copy the description word for word into original_description.\"}}, \"name\": \"Intake Agent\", \"type\": \"@n8n/n8n-nodes-langchain.agent\", \"typeVersion\": 3.1, \"position\": [672, 0]}, {\"parameters\": {\"conditions\": {\"options\": {\"caseSensitive\": true, \"leftValue\": \"\", \"typeValidation\": \"loose\", \"version\": 3}, \"conditions\": [{\"id\": \"b69de1b8-99cf-4046-91ec-1c821cd15425\", \"leftValue\": \"={{ $json.output.needs_review }}\", \"rightValue\": \"\", \"operator\": {\"type\": \"boolean\", \"operation\": \"true\", \"singleValue\": true}}], \"combinator\": \"and\"}, \"looseTypeValidation\": true, \"options\": {}}, \"name\": \"Needs Clarification?\", \"type\": \"n8n-nodes-base.if\", \"typeVersion\": 2.3, \"position\": [1040, 0]}, {\"parameters\": {\"sendTo\": \"hidden@example.com\", \"subject\": \"=Clarification needed: {{ $('Intake Agent').first().json.output.customer_name }}\", \"emailType\": \"text\", \"message\": \"=The Intake Agent could not match this request to an active service. No quote was sent.\\n\\nReason: {{ $('Intake Agent').first().json.output.review_reason }}\\nCustomer: {{ $('Intake Agent').first().json.output.customer_name }}\\nEmail: {{ $('Intake Agent').first().json.output.email }}\\nPhone: {{ $('Intake Agent').first().json.output.phone }}\\nDescription: {{ $('Intake Agent').first().json.output.original_description }}\", \"options\": {\"appendAttribution\": false}}, \"name\": \"Email Owner: Clarification\", \"type\": \"n8n-nodes-base.gmail\", \"typeVersion\": 2.2, \"position\": [1376, -208]}, {\"parameters\": {\"promptType\": \"define\", \"text\": \"=Look up the price components for this request.\\n\\nService ID: {{ $('Intake Agent').first().json.output.service_id }}\\nService Name: {{ $('Intake Agent').first().json.output.service_name }}\\nCustomer ZIP Code: {{ $('Intake Agent').first().json.output.zip_code }}\\nUrgency Level: {{ $('Intake Agent').first().json.output.urgency_level }}\", \"hasOutputParser\": true, \"options\": {\"systemMessage\": \"You are the Pricing Agent for a handyman company. Every number must come from a tool call in this run. Never guess or use memory.\\n\\n1. Call the Service Prices Tool. Find the row matching the Service ID. base_price = Base Price.\\n2. Call the Travel Fees Tool. If a row's ZIP Code matches the customer ZIP, use its Travel Fee and set travel_rule to \\\"ZIP <zip>\\\". If none match, use the DEFAULT row and set travel_rule to \\\"DEFAULT\\\".\\n3. Call the Urgency Fees Tool. Find the matching Urgency Level. urgency_fee = Fee.\\n4. Do NOT add the numbers. A calculator step does that.\"}}, \"name\": \"Pricing Agent\", \"type\": \"@n8n/n8n-nodes-langchain.agent\", \"typeVersion\": 3.1, \"position\": [1264, 96]}, {\"parameters\": {\"model\": {\"__rl\": true, \"value\": \"gpt-4o-mini\", \"mode\": \"list\", \"cachedResultName\": \"gpt-4o-mini\"}, \"builtInTools\": {}, \"options\": {}}, \"name\": \"OpenAI Chat Model1\", \"type\": \"@n8n/n8n-nodes-langchain.lmChatOpenAi\", \"typeVersion\": 1.3, \"position\": [1120, 304]}, {\"parameters\": {\"jsonSchemaExample\": \"{\\n  \\\"service_id\\\": \\\"S001\\\",\\n  \\\"service_name\\\": \\\"Faucet Replacement\\\",\\n  \\\"base_price\\\": 120,\\n  \\\"travel_rule\\\": \\\"ZIP 76706\\\",\\n  \\\"travel_fee\\\": 0,\\n  \\\"urgency_level\\\": \\\"High\\\",\\n  \\\"urgency_fee\\\": 100\\n}\"}, \"name\": \"Structured Output Parser1\", \"type\": \"@n8n/n8n-nodes-langchain.outputParserStructured\", \"typeVersion\": 1.3, \"position\": [1568, 320]}, {\"parameters\": {\"descriptionType\": \"manual\", \"toolDescription\": \"Returns travel fees by ZIP Code, including a DEFAULT row for unlisted ZIPs.\", \"documentId\": {\"__rl\": true, \"value\": \"1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo\", \"mode\": \"list\", \"cachedResultName\": \"Handyman Service Management\", \"cachedResultUrl\": \"https://docs.google.com/spreadsheets/d/1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo/edit?usp=drivesdk\"}, \"sheetName\": {\"__rl\": true, \"value\": 16911167, \"mode\": \"list\", \"cachedResultName\": \"Travel_Fees\", \"cachedResultUrl\": \"https://docs.google.com/spreadsheets/d/1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo/edit#gid=16911167\"}, \"options\": {}}, \"name\": \"Travel Fees Tool\", \"type\": \"n8n-nodes-base.googleSheetsTool\", \"typeVersion\": 4.7, \"position\": [1296, 416]}, {\"parameters\": {\"descriptionType\": \"manual\", \"toolDescription\": \"Returns all services with Service ID, Service Name, Base Price and Active.\", \"documentId\": {\"__rl\": true, \"value\": \"1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo\", \"mode\": \"list\", \"cachedResultName\": \"Handyman Service Management\", \"cachedResultUrl\": \"https://docs.google.com/spreadsheets/d/1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo/edit?usp=drivesdk\"}, \"sheetName\": {\"__rl\": true, \"value\": 816494223, \"mode\": \"list\", \"cachedResultName\": \"Service_Prices\", \"cachedResultUrl\": \"https://docs.google.com/spreadsheets/d/1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo/edit#gid=816494223\"}, \"options\": {}}, \"name\": \"Service Prices Tool\", \"type\": \"n8n-nodes-base.googleSheetsTool\", \"typeVersion\": 4.7, \"position\": [1392, 304]}, {\"parameters\": {\"descriptionType\": \"manual\", \"toolDescription\": \"Returns the fee for High, Medium and Low urgency.\", \"documentId\": {\"__rl\": true, \"value\": \"1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo\", \"mode\": \"list\", \"cachedResultName\": \"Handyman Service Management\", \"cachedResultUrl\": \"https://docs.google.com/spreadsheets/d/1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo/edit?usp=drivesdk\"}, \"sheetName\": {\"__rl\": true, \"value\": 308050873, \"mode\": \"list\", \"cachedResultName\": \"Urgency_Fees\", \"cachedResultUrl\": \"https://docs.google.com/spreadsheets/d/1T81dsT99ZFj9AeNOvRnVcLyB3LxSdeOXhGgZ5i30GEo/edit#gid=308050873\"}, \"options\": {}}, \"name\": \"Urgency Fees Tool\", \"type\": \"n8n-nodes-base.googleSheetsTool\", \"typeVersion\": 4.7, \"position\": [1424, 480]}, {\"parameters\": {\"jsCode\": \"// Adds the three fees reliably instead of letting the AI do math\\nconst p = $input.first().json.output;\\nconst toNumber = v => Number(String(v).replace(/[^0-9.]/g, ''));\\n\\nconst base = toNumber(p.base_price);\\nconst travel = toNumber(p.travel_fee);\\nconst urgency = toNumber(p.urgency_fee);\\n\\nreturn [{ json: { ...p, base_price: base, travel_fee: travel, urgency_fee: urgency, total_quote: base + travel + urgency } }];\"}, \"name\": \"Calculate Quote\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1632, 96]}, {\"parameters\": {\"jsCode\": \"// Works out the urgency window and checks if the requested date fits inside it\\nconst r = $('Google Sheets Trigger').first().json;\\nconst zone = 'America/Chicago';\\nconst now = DateTime.now().setZone(zone);\\n\\n// High = 24 hrs, Medium = 48 hrs, Low = up to 4 days\\nconst urgency = String(r['Urgency Level']).trim();\\nconst windowHours = { High: 24, Medium: 48, Low: 96 }[urgency];\\nconst deadline = now.plus({ hours: windowHours });\\n\\n// Read the requested date from the form (e.g. 10/15/2026)\\nconst requested = DateTime.fromFormat(String(r['Requested Appointment Date']).trim(), 'M/d/yyyy', { zone });\\n\\n// Conflict = requested date is in the past or after the urgency deadline\\nlet conflict = false;\\nlet conflict_reason = '';\\nif (requested.startOf('day') < now.startOf('day')) {\\n  conflict = true;\\n  conflict_reason = 'Requested date is in the past.';\\n} else if (requested.startOf('day') > deadline.startOf('day')) {\\n  conflict = true;\\n  conflict_reason = `${urgency} urgency means service by ${deadline.toFormat('cccc, LLL d')}, but the customer requested ${requested.toFormat('cccc, LLL d')}.`;\\n}\\n\\n// List every date inside the window\\nconst allowed_dates = [];\\nfor (let d = now.startOf('day'); d <= deadline.startOf('day'); d = d.plus({ days: 1 })) {\\n  allowed_dates.push(d.toFormat('cccc, LLLL d, yyyy'));\\n}\\n\\nreturn [{ json: {\\n  current_time: now.toFormat(\\\"cccc, LLLL d, yyyy 'at' h:mm a\\\"),\\n  urgency_level: urgency,\\n  window_deadline: deadline.toFormat(\\\"cccc, LLLL d, yyyy 'at' h:mm a\\\"),\\n  requested_date: requested.toFormat('cccc, LLLL d, yyyy'),\\n  preferred_time: r['Preferred Appointment Time'],\\n  allowed_dates,\\n  conflict,\\n  conflict_reason\\n} }];\"}, \"name\": \"Scheduling Context\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1856, 96]}, {\"parameters\": {\"jsonSchemaExample\": \"{\\n  \\\"proposed_slots\\\": [\\n    { \\\"option\\\": 1, \\\"date\\\": \\\"Thursday, October 15, 2026\\\", \\\"time\\\": \\\"9:00 AM\\\" },\\n    { \\\"option\\\": 2, \\\"date\\\": \\\"Thursday, October 15, 2026\\\", \\\"time\\\": \\\"8:00 AM\\\" },\\n    { \\\"option\\\": 3, \\\"date\\\": \\\"Wednesday, October 14, 2026\\\", \\\"time\\\": \\\"5:00 PM\\\" }\\n  ],\\n  \\\"conflict_explanation\\\": \\\"\\\"\\n}\"}, \"name\": \"Structured Output Parser2\", \"type\": \"@n8n/n8n-nodes-langchain.outputParserStructured\", \"typeVersion\": 1.3, \"position\": [2256, 304]}, {\"parameters\": {\"model\": {\"__rl\": true, \"value\": \"gpt-4o-mini\", \"mode\": \"list\", \"cachedResultName\": \"gpt-4o-mini\"}, \"builtInTools\": {}, \"options\": {}}, \"name\": \"OpenAI Chat Model2\", \"type\": \"@n8n/n8n-nodes-langchain.lmChatOpenAi\", \"typeVersion\": 1.3, \"position\": [1936, 304]}, {\"parameters\": {\"promptType\": \"define\", \"text\": \"=Propose three appointment options.\\n\\nCurrent time: {{ $json.current_time }}\\nUrgency: {{ $json.urgency_level }}, must be served by {{ $json.window_deadline }}\\nRequested date: {{ $json.requested_date }}\\nPreferred time of day: {{ $json.preferred_time }}\\nAllowed dates: {{ $json.allowed_dates.join('; ') }}\\nConflict: {{ $json.conflict }}\\nConflict reason: {{ $json.conflict_reason }}\", \"hasOutputParser\": true, \"options\": {\"systemMessage\": \"You are the Scheduling Agent for a handyman company. You propose times; you never confirm bookings.\\n\\nRules:\\n1. Propose exactly three options, each with a full date and a start time.\\n2. Every option must be on an Allowed date, after the current time, before the deadline, and between 8:00 AM and 8:00 PM.\\n3. Morning = 8 AM-12 PM, Afternoon = 12-5 PM, Evening = 5-8 PM. Use the preferred time of day when possible.\\n4. If there is no conflict, option 1 is the requested date in the preferred time.\\n5. If there is a conflict, the urgency window wins: keep all options inside the window and explain the conflict in conflict_explanation. Otherwise conflict_explanation is \\\"\\\".\"}}, \"name\": \"Scheduling Agent\", \"type\": \"@n8n/n8n-nodes-langchain.agent\", \"typeVersion\": 3.1, \"position\": [2080, 96]}, {\"parameters\": {\"conditions\": {\"options\": {\"caseSensitive\": true, \"leftValue\": \"\", \"typeValidation\": \"strict\", \"version\": 3}, \"conditions\": [{\"id\": \"e675e57a-c115-46ee-bc30-051d869922f3\", \"leftValue\": \"={{ $('Scheduling Context').first().json.conflict }}\", \"rightValue\": \"\", \"operator\": {\"type\": \"boolean\", \"operation\": \"true\", \"singleValue\": true}}], \"combinator\": \"and\"}, \"options\": {}}, \"name\": \"Scheduling Conflict?\", \"type\": \"n8n-nodes-base.if\", \"typeVersion\": 2.3, \"position\": [2448, 96]}, {\"parameters\": {\"model\": {\"__rl\": true, \"value\": \"gpt-4o-mini\", \"mode\": \"list\", \"cachedResultName\": \"gpt-4o-mini\"}, \"builtInTools\": {}, \"options\": {}}, \"name\": \"OpenAI Chat Model3\", \"type\": \"@n8n/n8n-nodes-langchain.lmChatOpenAi\", \"typeVersion\": 1.3, \"position\": [2816, 304]}, {\"parameters\": {\"jsonSchemaExample\": \"{\\n  \\\"subject\\\": \\\"Your Faucet Replacement Quote and Appointment Options\\\",\\n  \\\"body\\\": \\\"Hi John,\\\\n\\\\nThank you for contacting us...\\\"\\n}\"}, \"name\": \"Structured Output Parser3\", \"type\": \"@n8n/n8n-nodes-langchain.outputParserStructured\", \"typeVersion\": 1.3, \"position\": [3232, 336]}, {\"parameters\": {\"promptType\": \"define\", \"text\": \"=Write the customer email using only these facts.\\n\\nCustomer name: {{ $('Intake Agent').first().json.output.customer_name }}\\nCustomer's description: {{ $('Intake Agent').first().json.output.original_description }}\\nService: {{ $('Calculate Quote').first().json.service_name }}\\n\\nBase price: ${{ $('Calculate Quote').first().json.base_price }}\\nTravel fee: ${{ $('Calculate Quote').first().json.travel_fee }}\\nUrgency fee ({{ $('Calculate Quote').first().json.urgency_level }}): ${{ $('Calculate Quote').first().json.urgency_fee }}\\nTotal quote: ${{ $('Calculate Quote').first().json.total_quote }}\\n\\nProposed times:\\n{{ $('Scheduling Agent').first().json.output.proposed_slots.map(s => 'Option ' + s.option + ': ' + s.date + ' at ' + s.time).join('\\\\n') }}\\n\\nScheduling note: {{ $('Scheduling Agent').first().json.output.conflict_explanation || 'none' }}\", \"hasOutputParser\": true, \"options\": {\"systemMessage\": \"You are the Communications Agent for a handyman company. Write a concise, professional customer email under 200 words.\\n\\nInclude: a greeting by name, the service we understood they need, the itemized quote exactly as given (base, travel, urgency, total), and the three proposed times. Write the dates in a friendly format like \\\"Thursday, October 15\\\".\\n\\nState clearly that these are proposed times and nothing is booked until the customer replies to confirm one. If there is a scheduling note, explain it politely.\\n\\nNever change numbers or invent details (no technician names, discounts, or confirmed bookings). Sign off as \\\"Ace Handyman Services Team\\\".\"}}, \"name\": \"Communication Agent\", \"type\": \"@n8n/n8n-nodes-langchain.agent\", \"typeVersion\": 3.1, \"position\": [2896, 112]}, {\"parameters\": {\"sendTo\": \"={{ $('Google Sheets Trigger').first().json['Email Address'] }}\", \"subject\": \"={{ $json.output.subject }}\", \"emailType\": \"text\", \"message\": \"={{ $json.output.body }}\", \"options\": {\"appendAttribution\": false}}, \"name\": \"Send Customer Quote\", \"type\": \"n8n-nodes-base.gmail\", \"typeVersion\": 2.2, \"position\": [3408, 112]}, {\"parameters\": {\"sendTo\": \"hidden@example.com\", \"subject\": \"=Scheduling conflict: {{ $('Intake Agent').first().json.output.customer_name }}\", \"emailType\": \"text\", \"message\": \"=The requested date conflicts with the urgency level. Slots were kept inside the urgency window.  Conflict: {{ $('Scheduling Context').first().json.conflict_reason }} Customer: {{ $('Intake Agent').first().json.output.customer_name }} ({{ $('Intake Agent').first().json.output.phone }})\", \"options\": {\"appendAttribution\": false}}, \"name\": \"Email Owner: Conflict\", \"type\": \"n8n-nodes-base.gmail\", \"typeVersion\": 2.2, \"position\": [2688, -64]}, {\"parameters\": {}, \"name\": \"End: Quote Sent\", \"type\": \"n8n-nodes-base.noOp\", \"typeVersion\": 1, \"position\": [3632, 112]}, {\"parameters\": {}, \"name\": \"End: Needs Review\", \"type\": \"n8n-nodes-base.noOp\", \"typeVersion\": 1, \"position\": [1648, -208]}], \"connections\": {\"Google Sheets Trigger\": {\"main\": [[{\"node\": \"Get Catalog\", \"type\": \"main\", \"index\": 0}]]}, \"Get Catalog\": {\"main\": [[{\"node\": \"Build Catalog\", \"type\": \"main\", \"index\": 0}]]}, \"Build Catalog\": {\"main\": [[{\"node\": \"Intake Agent\", \"type\": \"main\", \"index\": 0}]]}, \"OpenAI Chat Model\": {\"ai_languageModel\": [[{\"node\": \"Intake Agent\", \"type\": \"ai_languageModel\", \"index\": 0}]]}, \"Structured Output Parser\": {\"ai_outputParser\": [[{\"node\": \"Intake Agent\", \"type\": \"ai_outputParser\", \"index\": 0}]]}, \"Intake Agent\": {\"main\": [[{\"node\": \"Needs Clarification?\", \"type\": \"main\", \"index\": 0}]]}, \"Needs Clarification?\": {\"main\": [[{\"node\": \"Email Owner: Clarification\", \"type\": \"main\", \"index\": 0}], [{\"node\": \"Pricing Agent\", \"type\": \"main\", \"index\": 0}]]}, \"OpenAI Chat Model1\": {\"ai_languageModel\": [[{\"node\": \"Pricing Agent\", \"type\": \"ai_languageModel\", \"index\": 0}]]}, \"Structured Output Parser1\": {\"ai_outputParser\": [[{\"node\": \"Pricing Agent\", \"type\": \"ai_outputParser\", \"index\": 0}]]}, \"Travel Fees Tool\": {\"ai_tool\": [[{\"node\": \"Pricing Agent\", \"type\": \"ai_tool\", \"index\": 0}]]}, \"Service Prices Tool\": {\"ai_tool\": [[{\"node\": \"Pricing Agent\", \"type\": \"ai_tool\", \"index\": 0}]]}, \"Urgency Fees Tool\": {\"ai_tool\": [[{\"node\": \"Pricing Agent\", \"type\": \"ai_tool\", \"index\": 0}]]}, \"Pricing Agent\": {\"main\": [[{\"node\": \"Calculate Quote\", \"type\": \"main\", \"index\": 0}]]}, \"Calculate Quote\": {\"main\": [[{\"node\": \"Scheduling Context\", \"type\": \"main\", \"index\": 0}]]}, \"Scheduling Context\": {\"main\": [[{\"node\": \"Scheduling Agent\", \"type\": \"main\", \"index\": 0}]]}, \"Structured Output Parser2\": {\"ai_outputParser\": [[{\"node\": \"Scheduling Agent\", \"type\": \"ai_outputParser\", \"index\": 0}]]}, \"OpenAI Chat Model2\": {\"ai_languageModel\": [[{\"node\": \"Scheduling Agent\", \"type\": \"ai_languageModel\", \"index\": 0}]]}, \"Scheduling Agent\": {\"main\": [[{\"node\": \"Scheduling Conflict?\", \"type\": \"main\", \"index\": 0}]]}, \"Scheduling Conflict?\": {\"main\": [[{\"node\": \"Email Owner: Conflict\", \"type\": \"main\", \"index\": 0}], [{\"node\": \"Communication Agent\", \"type\": \"main\", \"index\": 0}]]}, \"OpenAI Chat Model3\": {\"ai_languageModel\": [[{\"node\": \"Communication Agent\", \"type\": \"ai_languageModel\", \"index\": 0}]]}, \"Structured Output Parser3\": {\"ai_outputParser\": [[{\"node\": \"Communication Agent\", \"type\": \"ai_outputParser\", \"index\": 0}]]}, \"Communication Agent\": {\"main\": [[{\"node\": \"Send Customer Quote\", \"type\": \"main\", \"index\": 0}]]}, \"Email Owner: Conflict\": {\"main\": [[{\"node\": \"Communication Agent\", \"type\": \"main\", \"index\": 0}]]}, \"Email Owner: Clarification\": {\"main\": [[{\"node\": \"End: Needs Review\", \"type\": \"main\", \"index\": 0}]]}, \"Send Customer Quote\": {\"main\": [[{\"node\": \"End: Quote Sent\", \"type\": \"main\", \"index\": 0}]]}}}",
+    "live_url": "",
+    "live_url_label": "View workflow",
+    "repo_url": "",
+    "order": 1,
+    "is_featured": true,
+    "is_published": true,
+    "created": "2026-12-10T18:21:35.559Z",
+    "updated": "2026-12-10T22:47:03.395Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 2,
+  "fields": {
+    "title": "AI Job Search Agent (LangChain + Adzuna)",
+    "slug": "langchain-job-search-agent",
+    "category": "agent",
+    "summary": "A Python chat agent built with LangChain that searches real job listings on Adzuna, asks follow-up questions when it needs more information, and replies with a short list of matching jobs.",
+    "description": "A college student tells the agent their major, interests and location in plain English. The agent decides what to search for, calls the Adzuna jobs API, and answers with a friendly sentence plus a list of real openings with links.\n\n- Chat loop in the terminal. Type \"new\" to start a fresh conversation, like n8n's new-session button\n- An OpenAI model (gpt-4o-mini) decides when and how to call the job search tool\n- If the student leaves out their major, interests or location, the agent asks for them instead of guessing\n- If the first search finds nothing, it broadens the search with related keywords (at most 2 searches)\n- Memory lets the student ask follow-up questions about earlier results without a new search\n- Every reply follows a fixed format (a reply sentence plus a list of jobs), checked with Pydantic\n- Optional Google Sheets logging that updates a row by Job ID instead of adding a duplicate\n\nThe screenshots below are from real runs against the live Adzuna API, covering the lab's test cases: a complete request, a vague request, and a search that had to be broadened.",
+    "problem": "Earlier in the semester I built a job search agent in n8n, a no-code tool. For this project I rebuilt the same agent in Python with LangChain, to see how each drag-and-drop node maps to real code.",
+    "what_i_learned": "- How each n8n node becomes code: the AI Agent node is create_agent(), the HTTP Request node is a Python function marked @tool, Simple Memory is a checkpointer, and the Structured Output Parser is a Pydantic model\n- The tool's docstring is what the model reads to decide how to use it, so clear wording matters as much as the code\n- Testing with real data catches problems that fake data misses: Adzuna returns the company as {\"display_name\": \"...\"} instead of plain text, and the model copied that object as-is until I added a small Pydantic validator\n- API keys belong in a .env file, never in the code",
+    "technologies": "Python, LangChain, OpenAI (gpt-4o-mini), Adzuna API, Pydantic, AI Agents, Tool Calling, Structured Output",
+    "thumbnail": "projects/thumbnails/langchain_job_agent.jpg",
+    "workflow_json": "",
+    "live_url": "",
+    "live_url_label": "View live project",
+    "repo_url": "",
+    "order": 2,
+    "is_featured": true,
+    "is_published": true,
+    "created": "2026-12-10T18:21:35.560Z",
+    "updated": "2026-12-11T00:37:52.085Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 3,
+  "fields": {
+    "title": "“One More Minute” – AI-Generated Movie Trailer",
+    "slug": "movie-trailer",
+    "category": "genai",
+    "summary": "A movie trailer and poster series I created for an original film concept using generative AI tools.",
+    "description": "An AI-generated movie campaign created for the “$100 Million Movie Challenge,” featuring three movie posters and a 30-second cinematic trailer starring our three team members.\r\n\r\nSet in New York City on a winter night, One More Minute follows three college friends trapped in a repeating minute before a subway disaster. Their attempts to prevent the crash uncover a secret: letting it happen may be the only way to save the city.\r\n\r\nThe project explores prompt engineering, character consistency, visual storytelling, and iterative refinement across AI-generated images and video.\r\n\r\nTechnologies used: Claude, ChatGPT, and InVideo AI.",
+    "problem": "",
+    "what_i_learned": "I learned how to use Claude, ChatGPT, and InVideo AI to turn an original movie concept into a consistent visual campaign with posters and a 30-second trailer. I strengthened my prompt engineering and storytelling skills by refining AI outputs, maintaining recognizable characters, and communicating a compelling story within a short runtime.",
+    "technologies": "ChatGPT, Claude, InVideo AI",
+    "thumbnail": "projects/thumbnails/Poster2.png",
+    "workflow_json": "",
+    "live_url": "",
+    "live_url_label": "View live project",
+    "repo_url": "",
+    "order": 3,
+    "is_featured": true,
+    "is_published": true,
+    "created": "2026-12-10T18:21:35.560Z",
+    "updated": "2026-12-11T00:08:14.822Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 4,
+  "fields": {
+    "title": "Handwritten Digit Recognition (Machine Learning)",
+    "slug": "handwritten-digit-classifier",
+    "category": "ml",
+    "summary": "A K-Nearest Neighbors model that recognizes handwritten digits 0–9 with 97.78% accuracy, with a confusion matrix showing exactly where it still makes mistakes.",
+    "description": "A classification model that looks at a small image of a handwritten digit and predicts which number (0–9) it is.\r\n\r\n- Used scikit-learn's digits dataset: 1,797 handwritten digits, each an 8×8 pixel image (64 features)\r\n- Split the data into 1,347 training images and 450 test images, so the model is scored on digits it has never seen\r\n- Trained a K-Nearest Neighbors classifier, which labels a new digit by looking at the most similar digits it learned from\r\n- Correctly identified 440 of the 450 test digits: 97.78% accuracy\r\n- Plotted a confusion matrix as a heatmap to see exactly which digits it mixes up\r\n\r\nWhat the confusion matrix showed: the digit 8 was by far the hardest. Only 39 of 44 eights were read correctly. The model mistook 8 for a 3 twice, and for a 1, 2 and 9 once each, so half of all the errors were 8s. That makes sense, because a handwritten 8 shares curves with 3 and 9. To improve the model, I'd start by giving it more examples of 8s.",
+    "problem": "Computers don't \"see\" numbers the way people do. The goal was to teach a model to read handwriting, and to look past the overall accuracy score to find exactly which digits it gets wrong.",
+    "what_i_learned": "The full machine-learning workflow: load data, split it into training and test sets, train, predict and evaluate. A single accuracy number hides a lot. The confusion matrix showed the model's weak spot (the digit 8) in a way 97.78% alone never would.",
+    "technologies": "Python, scikit-learn, K-Nearest Neighbors, pandas, Matplotlib, Seaborn",
+    "thumbnail": "projects/thumbnails/confusion_matrix.png",
+    "workflow_json": "",
+    "live_url": "",
+    "live_url_label": "View live project",
+    "repo_url": "https://gist.github.com/achyuts24/0036cbb597643f80270c94e9d4021ec4",
+    "order": 4,
+    "is_featured": true,
+    "is_published": true,
+    "created": "2026-12-10T18:21:35.560Z",
+    "updated": "2026-12-10T23:23:13.495Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 5,
+  "fields": {
+    "title": "Pickleball Manager – League & Tournament App",
+    "slug": "pickleball",
+    "category": "web",
+    "summary": "A full-stack Django app that runs pickleball leagues and tournaments: it builds the schedule, collects and verifies scores, and keeps live standings.",
+    "description": "A web app for organizing pickleball leagues and one-day tournaments. Organizers set up a competition, players register, the app builds the schedule (who plays whom, on which court, at what time), players enter scores, and anyone can follow the standings on a public page.\n\n- Accounts: sign up and log in with email, password reset, and organizer-only pages\n- Competitions: leagues or tournaments with Beginner / Intermediate / Advanced divisions and Mixed, Men's or Women's Doubles. Several organizers can co-manage one event, and a 4-step wizard sets up dates, courts and games per week\n- Registration: sign up with a partner (who accepts an invitation) or ask to be paired. Skill levels are checked against the division\n- Automatic scheduling: round-robin matchups split across weeks, with courts and times assigned so no team is ever double-booked. Organizers preview the schedule before saving and can move individual matches\n- Score verification: one team enters the score, the other confirms or disputes it, and the organizer resolves disputes. Every change is logged\n- Standings: ranked by wins, then head-to-head, point differential and points scored\n- Public pages: schedule, live scores, standings and results with no login needed, plus a QR code to share at the courts\n- Optional AI assistant (Claude API): describe a league in plain English to pre-fill the setup form, or ask questions like \"who has the most wins?\"\n- Tested with 136 automated tests (pytest), including end-to-end tests of the whole site\n\nTry it with the demo accounts (password: pickleball123):\n- organizer@demo.test: manage the league, schedule and scores\n- alex@demo.test: a player's view, with My schedule and score entry\n\nNote: the app is on Render's free plan, so the first visit can take up to a minute while the server wakes up. The demo data resets each time it restarts.",
+    "problem": "Running a pickleball league usually means spreadsheets and group chats: building a fair schedule by hand, chasing people for scores, arguing over results and recalculating standings every week. This app does all of it in one place.",
+    "what_i_learned": "How to design a larger Django project split into separate apps (accounts, leagues, scheduling, scoring), with the business logic kept in service modules and the views kept short. I learned to write a scheduling algorithm that handles real constraints like courts, time slots and no double-booking, and to build a two-sided score confirmation workflow with an audit log. I also covered permissions for organizers versus players, testing with pytest, connecting an AI model safely (it only suggests, and the organizer always saves), and deploying to Render.",
+    "technologies": "Python, Django, Bootstrap 5, Claude API, pytest, Render",
+    "thumbnail": "projects/thumbnails/pickleball_my_schedule.png",
+    "workflow_json": "",
+    "live_url": "https://pickleball-manager-y7zc.onrender.com/",
+    "live_url_label": "Open the app (may take ~1 min to wake)",
+    "repo_url": "https://github.com/achyuts24/Pickleball-Manager",
+    "order": 5,
+    "is_featured": true,
+    "is_published": true,
+    "created": "2026-12-10T18:21:35.560Z",
+    "updated": "2026-12-10T23:31:11.667Z"
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 1,
+  "fields": {
+    "project": 3,
+    "kind": "video_file",
+    "title": "",
+    "caption": "",
+    "file": "projects/media/OneMoreMinute.mov",
+    "url": "",
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 2,
+  "fields": {
+    "project": 3,
+    "kind": "image",
+    "title": "",
+    "caption": "",
+    "file": "projects/media/Poster1.png",
+    "url": "",
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 3,
+  "fields": {
+    "project": 3,
+    "kind": "image",
+    "title": "",
+    "caption": "",
+    "file": "projects/media/Poster2.png",
+    "url": "",
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 4,
+  "fields": {
+    "project": 3,
+    "kind": "image",
+    "title": "",
+    "caption": "",
+    "file": "projects/media/Poster3.png",
+    "url": "",
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 5,
+  "fields": {
+    "project": 4,
+    "kind": "image",
+    "title": "Confusion matrix",
+    "caption": "",
+    "file": "projects/media/confusion_matrix.png",
+    "url": "",
+    "order": 1
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 6,
+  "fields": {
+    "project": 4,
+    "kind": "image",
+    "title": "Sample training digits",
+    "caption": "",
+    "file": "projects/media/sample_digits.png",
+    "url": "",
+    "order": 2
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 7,
+  "fields": {
+    "project": 5,
+    "kind": "image",
+    "title": "My schedule (player view)",
+    "caption": "A player sees their next game, court, partner and opponents, plus any scores that need their action.",
+    "file": "projects/media/player_my_schedule.png",
+    "url": "",
+    "order": 1
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 8,
+  "fields": {
+    "project": 5,
+    "kind": "image",
+    "title": "Court schedule (organizer view)",
+    "caption": "The automatically generated court-by-time grid for each week. Organizers can edit any match.",
+    "file": "projects/media/organizer_schedule_grid.png",
+    "url": "",
+    "order": 2
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 9,
+  "fields": {
+    "project": 5,
+    "kind": "image",
+    "title": "Score review (organizer view)",
+    "caption": "Every match with its status: confirmed, waiting for confirmation, or disputed and needing the organizer to resolve it.",
+    "file": "projects/media/organizer_scores.png",
+    "url": "",
+    "order": 3
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 10,
+  "fields": {
+    "project": 5,
+    "kind": "image",
+    "title": "Live standings (public page)",
+    "caption": "Anyone can follow along without logging in. Standings refresh every 30 seconds.",
+    "file": "projects/media/public_standings.png",
+    "url": "",
+    "order": 4
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 11,
+  "fields": {
+    "project": 2,
+    "kind": "image",
+    "title": "Complete request + memory",
+    "caption": "E1: a marketing junior asks for internships near Chicago. The agent searches Adzuna once and lists real openings. The follow-up question is answered from memory, with no new search.",
+    "file": "projects/media/langchain_test_1.png",
+    "url": "",
+    "order": 1
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 12,
+  "fields": {
+    "project": 2,
+    "kind": "image",
+    "title": "Incomplete request",
+    "caption": "E2: \"find me a job\" is too vague, so the agent asks for major, interests and location first, then searches.",
+    "file": "projects/media/langchain_test_2.png",
+    "url": "",
+    "order": 2
+  }
+},
+{
+  "model": "portfolio.projectmedia",
+  "pk": 13,
+  "fields": {
+    "project": 2,
+    "kind": "image",
+    "title": "Broadening a search",
+    "caption": "E3: \"marine biology\" near Waco returns 0 jobs, so the agent retries with related keywords (what_or) and finds 10.",
+    "file": "projects/media/langchain_test_3.png",
+    "url": "",
+    "order": 3
+  }
+}
+]
