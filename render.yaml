@@ -12,9 +12,3 @@ services:
         value: "False"
       - key: DJANGO_SECRET_KEY
         generateValue: true
-      - key: DJANGO_SUPERUSER_USERNAME
-        sync: false
-      - key: DJANGO_SUPERUSER_PASSWORD
-        sync: false
-      - key: CHATBASE_BOT_ID
-        sync: false
