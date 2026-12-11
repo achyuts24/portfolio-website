@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: portfolio
+    name: achyut-srinivasan-portfolio
     runtime: python
     plan: free
     buildCommand: ./build.sh
